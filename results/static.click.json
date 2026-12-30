@@ -1,0 +1,189 @@
+{
+ "root": "click-8.5.1",
+ "files": 17,
+ "total_loc": 10309,
+ "total_classes": 88,
+ "total_functions": 583,
+ "avg_loc_per_file": 606.4,
+ "internal_import_edges": 134,
+ "circular_dependencies": [
+  "click.core -> click.parser -> click.exceptions -> click.globals -> click.core",
+  "click.core -> click.parser -> click.exceptions -> click.core",
+  "click._compat -> click._winconsole -> click._compat",
+  "click.exceptions -> click.utils -> click.exceptions",
+  "click.core -> click.parser -> click.core",
+  "click.core -> click.parser -> click.shell_completion -> click.core",
+  "click.core -> click.termui -> click.types -> click.core",
+  "click.core -> click.decorators -> click.core"
+ ],
+ "parse_errors": [],
+ "top_complexity_functions": [
+  {
+   "module": "click.core",
+   "func": "get_help_extra",
+   "complexity": 35,
+   "args": 2,
+   "loc": 82
+  },
+  {
+   "module": "click._textwrap",
+   "func": "_wrap_chunks",
+   "complexity": 30,
+   "args": 2,
+   "loc": 97
+  },
+  {
+   "module": "click.core",
+   "func": "__init__",
+   "complexity": 28,
+   "args": 17,
+   "loc": 174
+  },
+  {
+   "module": "click.termui",
+   "func": "style",
+   "complexity": 21,
+   "args": 12,
+   "loc": 125
+  },
+  {
+   "module": "click._compat",
+   "func": "open_stream",
+   "complexity": 21,
+   "args": 5,
+   "loc": 79
+  },
+  {
+   "module": "click.core",
+   "func": "main",
+   "complexity": 20,
+   "args": 6,
+   "loc": 135
+  },
+  {
+   "module": "click.testing",
+   "func": "invoke",
+   "complexity": 20,
+   "args": 7,
+   "loc": 144
+  },
+  {
+   "module": "click._termui_impl",
+   "func": "open_url",
+   "complexity": 20,
+   "args": 3,
+   "loc": 68
+  },
+  {
+   "module": "click.decorators",
+   "func": "version_option",
+   "complexity": 19,
+   "args": 1,
+   "loc": 136
+  },
+  {
+   "module": "click.termui",
+   "func": "prompt",
+   "complexity": 19,
+   "args": 10,
+   "loc": 119
+  },
+  {
+   "module": "click.core",
+   "func": "handle_parse_result",
+   "complexity": 18,
+   "args": 4,
+   "loc": 87
+  },
+  {
+   "module": "click.core",
+   "func": "consume_value",
+   "complexity": 18,
+   "args": 3,
+   "loc": 55
+  },
+  {
+   "module": "click.types",
+   "func": "convert",
+   "complexity": 18,
+   "args": 4,
+   "loc": 73
+  },
+  {
+   "module": "click.core",
+   "func": "get_params",
+   "complexity": 17,
+   "args": 2,
+   "loc": 55
+  },
+  {
+   "module": "click.testing",
+   "func": "isolation",
+   "complexity": 17,
+   "args": 4,
+   "loc": 196
+  }
+ ],
+ "files_top_loc": [
+  {
+   "module": "click.core",
+   "loc": 3148,
+   "classes": 11,
+   "functions": 154
+  },
+  {
+   "module": "click.types",
+   "loc": 1146,
+   "classes": 30,
+   "functions": 73
+  },
+  {
+   "module": "click.termui",
+   "loc": 842,
+   "classes": 0,
+   "functions": 28
+  },
+  {
+   "module": "click._termui_impl",
+   "loc": 805,
+   "classes": 3,
+   "functions": 45
+  },
+  {
+   "module": "click.testing",
+   "loc": 654,
+   "classes": 7,
+   "functions": 39
+  },
+  {
+   "module": "click.shell_completion",
+   "loc": 637,
+   "classes": 7,
+   "functions": 33
+  },
+  {
+   "module": "click.utils",
+   "loc": 534,
+   "classes": 3,
+   "functions": 32
+  },
+  {
+   "module": "click.decorators",
+   "loc": 482,
+   "classes": 0,
+   "functions": 35
+  },
+  {
+   "module": "click._compat",
+   "loc": 472,
+   "classes": 3,
+   "functions": 47
+  },
+  {
+   "module": "click.parser",
+   "loc": 447,
+   "classes": 4,
+   "functions": 21
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "root": "requests-2.34.2",
+ "files": 19,
+ "total_loc": 5178,
+ "total_classes": 52,
+ "total_functions": 267,
+ "avg_loc_per_file": 272.5,
+ "internal_import_edges": 76,
+ "circular_dependencies": [
+  "requests.exceptions -> requests.models -> requests.exceptions",
+  "requests.adapters -> requests.exceptions -> requests.models -> requests.adapters",
+  "requests.models -> requests.hooks -> requests.models",
+  "requests.models -> requests.cookies -> requests.models",
+  "requests.models -> requests.cookies -> requests._types -> requests.models",
+  "requests.cookies -> requests._types -> requests.cookies",
+  "requests.models -> requests.cookies -> requests._types -> requests.auth -> requests.models",
+  "requests.cookies -> requests._types -> requests.auth -> requests.cookies",
+  "requests.exceptions -> requests.models -> requests.cookies -> requests._types -> requests.auth -> requests.utils -> requests.exceptions",
+  "requests.models -> requests.cookies -> requests._types -> requests.auth -> requests.utils -> requests.models"
+ ],
+ "parse_errors": [],
+ "top_complexity_functions": [
+  {
+   "module": "requests.auth",
+   "func": "build_digest_header",
+   "complexity": 23,
+   "args": 3,
+   "loc": 110
+  },
+  {
+   "module": "requests.models",
+   "func": "_encode_files",
+   "complexity": 21,
+   "args": 2,
+   "loc": 69
+  },
+  {
+   "module": "requests.utils",
+   "func": "should_bypass_proxies",
+   "complexity": 21,
+   "args": 2,
+   "loc": 61
+  },
+  {
+   "module": "requests.adapters",
+   "func": "send",
+   "complexity": 20,
+   "args": 7,
+   "loc": 115
+  },
+  {
+   "module": "requests.models",
+   "func": "prepare_body",
+   "complexity": 19,
+   "args": 4,
+   "loc": 77
+  },
+  {
+   "module": "requests.models",
+   "func": "prepare_url",
+   "complexity": 18,
+   "args": 3,
+   "loc": 81
+  },
+  {
+   "module": "requests.utils",
+   "func": "super_len",
+   "complexity": 16,
+   "args": 1,
+   "loc": 69
+  },
+  {
+   "module": "requests.utils",
+   "func": "get_netrc_auth",
+   "complexity": 16,
+   "args": 2,
+   "loc": 50
+  },
+  {
+   "module": "requests.sessions",
+   "func": "resolve_redirects",
+   "complexity": 15,
+   "args": 9,
+   "loc": 122
+  },
+  {
+   "module": "requests.adapters",
+   "func": "cert_verify",
+   "complexity": 14,
+   "args": 5,
+   "loc": 57
+  },
+  {
+   "module": "requests.models",
+   "func": "iter_content",
+   "complexity": 14,
+   "args": 3,
+   "loc": 62
+  },
+  {
+   "module": "requests.sessions",
+   "func": "send",
+   "complexity": 12,
+   "args": 2,
+   "loc": 78
+  },
+  {
+   "module": "requests.models",
+   "func": "_encode_params",
+   "complexity": 11,
+   "args": 1,
+   "loc": 30
+  },
+  {
+   "module": "requests.utils",
+   "func": "guess_json_utf",
+   "complexity": 11,
+   "args": 1,
+   "loc": 30
+  },
+  {
+   "module": "requests.sessions",
+   "func": "should_strip_auth",
+   "complexity": 10,
+   "args": 3,
+   "loc": 31
+  }
+ ],
+ "files_top_loc": [
+  {
+   "module": "requests.models",
+   "loc": 984,
+   "classes": 5,
+   "functions": 52
+  },
+  {
+   "module": "requests.utils",
+   "loc": 915,
+   "classes": 0,
+   "functions": 47
+  },
+  {
+   "module": "requests.sessions",
+   "loc": 758,
+   "classes": 2,
+   "functions": 29
+  },
+  {
+   "module": "requests.adapters",
+   "loc": 634,
+   "classes": 2,
+   "functions": 20
+  },
+  {
+   "module": "requests.cookies",
+   "loc": 503,
+   "classes": 4,
+   "functions": 52
+  },
+  {
+   "module": "requests.auth",
+   "loc": 283,
+   "classes": 4,
+   "functions": 24
+  },
+  {
+   "module": "requests",
+   "loc": 184,
+   "classes": 0,
+   "functions": 2
+  },
+  {
+   "module": "requests._types",
+   "loc": 145,
+   "classes": 8,
+   "functions": 3
+  },
+  {
+   "module": "requests.api",
+   "loc": 139,
+   "classes": 0,
+   "functions": 8
+  },
+  {
+   "module": "requests.status_codes",
+   "loc": 116,
+   "classes": 0,
+   "functions": 2
+  }
+ ]
+}

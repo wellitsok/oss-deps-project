@@ -1,0 +1,38 @@
+{
+ "time": "2026-12-11T03:52:58.947Z",
+ "seconds_per_target": 180,
+ "targets": [
+  {
+   "target": "minimist@latest",
+   "exit_code": 0,
+   "execs": 2716001,
+   "finding": false,
+   "signal": null,
+   "log": "results/fuzz.minimist.fuzz.js.log"
+  },
+  {
+   "target": "minimist@1.2.0 (vulnerable)",
+   "exit_code": 77,
+   "execs": 32768,
+   "finding": true,
+   "signal": null,
+   "log": "results/fuzz.minimist-vuln.fuzz.js.log"
+  },
+  {
+   "target": "js-yaml@latest",
+   "exit_code": 0,
+   "execs": 1913490,
+   "finding": false,
+   "signal": null,
+   "log": "results/fuzz.js-yaml.fuzz.js.log"
+  },
+  {
+   "target": "ajv@latest",
+   "exit_code": 0,
+   "execs": 1063822,
+   "finding": false,
+   "signal": null,
+   "log": "results/fuzz.ajv.fuzz.js.log"
+  }
+ ]
+}

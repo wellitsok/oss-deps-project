@@ -1,0 +1,3222 @@
+{
+ "system": "PYPI",
+ "nodes": 48975,
+ "edges": 239885,
+ "rq1": {
+  "maxIn": {
+   "name": "pytest",
+   "d": 8988
+  },
+  "maxOut": {
+   "name": "boto3-stubs",
+   "d": 461
+  },
+  "inDist": [
+   {
+    "d": 0,
+    "count": 24289
+   },
+   {
+    "d": 1,
+    "count": 15736
+   },
+   {
+    "d": 2,
+    "count": 3093
+   },
+   {
+    "d": 3,
+    "count": 1669
+   },
+   {
+    "d": 4,
+    "count": 721
+   },
+   {
+    "d": 5,
+    "count": 489
+   },
+   {
+    "d": 6,
+    "count": 335
+   },
+   {
+    "d": 7,
+    "count": 261
+   },
+   {
+    "d": 8,
+    "count": 212
+   },
+   {
+    "d": 9,
+    "count": 171
+   },
+   {
+    "d": 10,
+    "count": 145
+   },
+   {
+    "d": 11,
+    "count": 120
+   },
+   {
+    "d": 12,
+    "count": 125
+   },
+   {
+    "d": 13,
+    "count": 103
+   },
+   {
+    "d": 14,
+    "count": 82
+   },
+   {
+    "d": 15,
+    "count": 69
+   },
+   {
+    "d": 16,
+    "count": 68
+   },
+   {
+    "d": 17,
+    "count": 65
+   },
+   {
+    "d": 18,
+    "count": 58
+   },
+   {
+    "d": 19,
+    "count": 44
+   },
+   {
+    "d": 20,
+    "count": 41
+   },
+   {
+    "d": 21,
+    "count": 39
+   },
+   {
+    "d": 22,
+    "count": 36
+   },
+   {
+    "d": 23,
+    "count": 36
+   },
+   {
+    "d": 24,
+    "count": 25
+   },
+   {
+    "d": 25,
+    "count": 35
+   },
+   {
+    "d": 26,
+    "count": 20
+   },
+   {
+    "d": 27,
+    "count": 24
+   },
+   {
+    "d": 28,
+    "count": 24
+   },
+   {
+    "d": 29,
+    "count": 27
+   },
+   {
+    "d": 30,
+    "count": 19
+   },
+   {
+    "d": 31,
+    "count": 27
+   },
+   {
+    "d": 32,
+    "count": 17
+   },
+   {
+    "d": 33,
+    "count": 18
+   },
+   {
+    "d": 34,
+    "count": 14
+   },
+   {
+    "d": 35,
+    "count": 19
+   },
+   {
+    "d": 36,
+    "count": 11
+   },
+   {
+    "d": 37,
+    "count": 18
+   },
+   {
+    "d": 38,
+    "count": 8
+   },
+   {
+    "d": 39,
+    "count": 19
+   },
+   {
+    "d": 40,
+    "count": 9
+   },
+   {
+    "d": 41,
+    "count": 11
+   },
+   {
+    "d": 42,
+    "count": 9
+   },
+   {
+    "d": 43,
+    "count": 11
+   },
+   {
+    "d": 44,
+    "count": 11
+   },
+   {
+    "d": 45,
+    "count": 4
+   },
+   {
+    "d": 46,
+    "count": 11
+   },
+   {
+    "d": 47,
+    "count": 7
+   },
+   {
+    "d": 48,
+    "count": 12
+   },
+   {
+    "d": 49,
+    "count": 6
+   },
+   {
+    "d": 50,
+    "count": 10
+   },
+   {
+    "d": 51,
+    "count": 7
+   },
+   {
+    "d": 52,
+    "count": 7
+   },
+   {
+    "d": 53,
+    "count": 10
+   },
+   {
+    "d": 54,
+    "count": 16
+   },
+   {
+    "d": 55,
+    "count": 7
+   },
+   {
+    "d": 56,
+    "count": 8
+   },
+   {
+    "d": 57,
+    "count": 10
+   },
+   {
+    "d": 58,
+    "count": 7
+   },
+   {
+    "d": 59,
+    "count": 5
+   },
+   {
+    "d": 60,
+    "count": 7
+   },
+   {
+    "d": 61,
+    "count": 7
+   },
+   {
+    "d": 62,
+    "count": 11
+   },
+   {
+    "d": 63,
+    "count": 10
+   },
+   {
+    "d": 64,
+    "count": 10
+   },
+   {
+    "d": 65,
+    "count": 2
+   },
+   {
+    "d": 66,
+    "count": 8
+   },
+   {
+    "d": 67,
+    "count": 8
+   },
+   {
+    "d": 68,
+    "count": 6
+   },
+   {
+    "d": 69,
+    "count": 4
+   },
+   {
+    "d": 70,
+    "count": 6
+   },
+   {
+    "d": 71,
+    "count": 4
+   },
+   {
+    "d": 72,
+    "count": 6
+   },
+   {
+    "d": 73,
+    "count": 8
+   },
+   {
+    "d": 75,
+    "count": 4
+   },
+   {
+    "d": 76,
+    "count": 6
+   },
+   {
+    "d": 77,
+    "count": 3
+   },
+   {
+    "d": 78,
+    "count": 4
+   },
+   {
+    "d": 79,
+    "count": 4
+   },
+   {
+    "d": 80,
+    "count": 4
+   },
+   {
+    "d": 81,
+    "count": 4
+   },
+   {
+    "d": 82,
+    "count": 5
+   },
+   {
+    "d": 83,
+    "count": 3
+   },
+   {
+    "d": 84,
+    "count": 2
+   },
+   {
+    "d": 85,
+    "count": 3
+   },
+   {
+    "d": 86,
+    "count": 1
+   },
+   {
+    "d": 87,
+    "count": 4
+   },
+   {
+    "d": 88,
+    "count": 4
+   },
+   {
+    "d": 89,
+    "count": 3
+   },
+   {
+    "d": 90,
+    "count": 3
+   },
+   {
+    "d": 91,
+    "count": 5
+   },
+   {
+    "d": 92,
+    "count": 2
+   },
+   {
+    "d": 93,
+    "count": 1
+   },
+   {
+    "d": 94,
+    "count": 5
+   },
+   {
+    "d": 96,
+    "count": 2
+   },
+   {
+    "d": 98,
+    "count": 4
+   },
+   {
+    "d": 99,
+    "count": 1
+   },
+   {
+    "d": 100,
+    "count": 2
+   },
+   {
+    "d": 128,
+    "count": 1
+   }
+  ],
+  "outDist": [
+   {
+    "d": 0,
+    "count": 15656
+   },
+   {
+    "d": 1,
+    "count": 6906
+   },
+   {
+    "d": 2,
+    "count": 4751
+   },
+   {
+    "d": 3,
+    "count": 3550
+   },
+   {
+    "d": 4,
+    "count": 2878
+   },
+   {
+    "d": 5,
+    "count": 2340
+   },
+   {
+    "d": 6,
+    "count": 1758
+   },
+   {
+    "d": 7,
+    "count": 1492
+   },
+   {
+    "d": 8,
+    "count": 1238
+   },
+   {
+    "d": 9,
+    "count": 1099
+   },
+   {
+    "d": 10,
+    "count": 916
+   },
+   {
+    "d": 11,
+    "count": 765
+   },
+   {
+    "d": 12,
+    "count": 617
+   },
+   {
+    "d": 13,
+    "count": 528
+   },
+   {
+    "d": 14,
+    "count": 518
+   },
+   {
+    "d": 15,
+    "count": 444
+   },
+   {
+    "d": 16,
+    "count": 356
+   },
+   {
+    "d": 17,
+    "count": 313
+   },
+   {
+    "d": 18,
+    "count": 316
+   },
+   {
+    "d": 19,
+    "count": 242
+   },
+   {
+    "d": 20,
+    "count": 218
+   },
+   {
+    "d": 21,
+    "count": 191
+   },
+   {
+    "d": 22,
+    "count": 171
+   },
+   {
+    "d": 23,
+    "count": 134
+   },
+   {
+    "d": 24,
+    "count": 116
+   },
+   {
+    "d": 25,
+    "count": 118
+   },
+   {
+    "d": 26,
+    "count": 100
+   },
+   {
+    "d": 27,
+    "count": 103
+   },
+   {
+    "d": 28,
+    "count": 90
+   },
+   {
+    "d": 29,
+    "count": 79
+   },
+   {
+    "d": 30,
+    "count": 71
+   },
+   {
+    "d": 31,
+    "count": 53
+   },
+   {
+    "d": 32,
+    "count": 56
+   },
+   {
+    "d": 33,
+    "count": 44
+   },
+   {
+    "d": 34,
+    "count": 54
+   },
+   {
+    "d": 35,
+    "count": 49
+   },
+   {
+    "d": 36,
+    "count": 45
+   },
+   {
+    "d": 37,
+    "count": 39
+   },
+   {
+    "d": 38,
+    "count": 37
+   },
+   {
+    "d": 39,
+    "count": 39
+   },
+   {
+    "d": 40,
+    "count": 27
+   },
+   {
+    "d": 41,
+    "count": 27
+   },
+   {
+    "d": 42,
+    "count": 25
+   },
+   {
+    "d": 43,
+    "count": 22
+   },
+   {
+    "d": 44,
+    "count": 20
+   },
+   {
+    "d": 45,
+    "count": 20
+   },
+   {
+    "d": 46,
+    "count": 16
+   },
+   {
+    "d": 47,
+    "count": 18
+   },
+   {
+    "d": 48,
+    "count": 12
+   },
+   {
+    "d": 49,
+    "count": 18
+   },
+   {
+    "d": 50,
+    "count": 19
+   },
+   {
+    "d": 51,
+    "count": 17
+   },
+   {
+    "d": 52,
+    "count": 11
+   },
+   {
+    "d": 53,
+    "count": 13
+   },
+   {
+    "d": 54,
+    "count": 8
+   },
+   {
+    "d": 55,
+    "count": 8
+   },
+   {
+    "d": 56,
+    "count": 9
+   },
+   {
+    "d": 57,
+    "count": 9
+   },
+   {
+    "d": 58,
+    "count": 6
+   },
+   {
+    "d": 59,
+    "count": 8
+   },
+   {
+    "d": 60,
+    "count": 6
+   },
+   {
+    "d": 61,
+    "count": 3
+   },
+   {
+    "d": 62,
+    "count": 10
+   },
+   {
+    "d": 63,
+    "count": 8
+   },
+   {
+    "d": 64,
+    "count": 5
+   },
+   {
+    "d": 65,
+    "count": 8
+   },
+   {
+    "d": 66,
+    "count": 3
+   },
+   {
+    "d": 67,
+    "count": 5
+   },
+   {
+    "d": 68,
+    "count": 2
+   },
+   {
+    "d": 69,
+    "count": 1
+   },
+   {
+    "d": 70,
+    "count": 5
+   },
+   {
+    "d": 71,
+    "count": 3
+   },
+   {
+    "d": 72,
+    "count": 2
+   },
+   {
+    "d": 73,
+    "count": 3
+   },
+   {
+    "d": 75,
+    "count": 2
+   },
+   {
+    "d": 76,
+    "count": 2
+   },
+   {
+    "d": 77,
+    "count": 4
+   },
+   {
+    "d": 78,
+    "count": 3
+   },
+   {
+    "d": 79,
+    "count": 2
+   },
+   {
+    "d": 80,
+    "count": 3
+   },
+   {
+    "d": 81,
+    "count": 2
+   },
+   {
+    "d": 83,
+    "count": 1
+   },
+   {
+    "d": 84,
+    "count": 3
+   },
+   {
+    "d": 86,
+    "count": 3
+   },
+   {
+    "d": 87,
+    "count": 3
+   },
+   {
+    "d": 88,
+    "count": 2
+   },
+   {
+    "d": 90,
+    "count": 4
+   },
+   {
+    "d": 91,
+    "count": 1
+   },
+   {
+    "d": 92,
+    "count": 1
+   },
+   {
+    "d": 93,
+    "count": 1
+   },
+   {
+    "d": 94,
+    "count": 2
+   },
+   {
+    "d": 95,
+    "count": 5
+   },
+   {
+    "d": 96,
+    "count": 1
+   },
+   {
+    "d": 97,
+    "count": 2
+   },
+   {
+    "d": 98,
+    "count": 1
+   },
+   {
+    "d": 99,
+    "count": 1
+   }
+  ],
+  "fit": {
+   "in_x1": {
+    "xmin": 1,
+    "alpha": 2.688,
+    "n": 24686
+   },
+   "in_x10": {
+    "xmin": 10,
+    "alpha": 1.288,
+    "n": 1999
+   },
+   "out_x1": {
+    "xmin": 1,
+    "alpha": 1.713,
+    "n": 33319
+   }
+  }
+ },
+ "rq2_pagerank_top50": [
+  {
+   "name": "typing-extensions",
+   "score": 0.05471498022853294
+  },
+  {
+   "name": "pytest",
+   "score": 0.04515258554653523
+  },
+  {
+   "name": "numpy",
+   "score": 0.034584807715819156
+  },
+  {
+   "name": "requests",
+   "score": 0.027906115533342976
+  },
+  {
+   "name": "pyyaml",
+   "score": 0.013422994881185795
+  },
+  {
+   "name": "sphinx",
+   "score": 0.013328946234642772
+  },
+  {
+   "name": "packaging",
+   "score": 0.0131867404859879
+  },
+  {
+   "name": "colorama",
+   "score": 0.012830151006284386
+  },
+  {
+   "name": "pandas",
+   "score": 0.011984253704291943
+  },
+  {
+   "name": "click",
+   "score": 0.01170064722497896
+  },
+  {
+   "name": "pydantic",
+   "score": 0.011584467646467886
+  },
+  {
+   "name": "pytest-cov",
+   "score": 0.011279267102709696
+  },
+  {
+   "name": "httpx",
+   "score": 0.010183375350498824
+  },
+  {
+   "name": "mypy",
+   "score": 0.009535934751141286
+  },
+  {
+   "name": "ruff",
+   "score": 0.009106476308216404
+  },
+  {
+   "name": "coverage",
+   "score": 0.008900593943019107
+  },
+  {
+   "name": "tzdata",
+   "score": 0.008638391832699422
+  },
+  {
+   "name": "odoo",
+   "score": 0.008444171932367432
+  },
+  {
+   "name": "matplotlib",
+   "score": 0.007550754906975507
+  },
+  {
+   "name": "urllib3",
+   "score": 0.007350873679270407
+  },
+  {
+   "name": "setuptools",
+   "score": 0.0073224186582249735
+  },
+  {
+   "name": "scipy",
+   "score": 0.007093746840201648
+  },
+  {
+   "name": "idna",
+   "score": 0.006803781062282825
+  },
+  {
+   "name": "cffi",
+   "score": 0.006728215321474465
+  },
+  {
+   "name": "pygments",
+   "score": 0.0065143586550564115
+  },
+  {
+   "name": "pillow",
+   "score": 0.006335212227936435
+  },
+  {
+   "name": "rich",
+   "score": 0.006220441156872617
+  },
+  {
+   "name": "tomli",
+   "score": 0.006158282061628631
+  },
+  {
+   "name": "certifi",
+   "score": 0.0060219376060472295
+  },
+  {
+   "name": "pytest-xdist",
+   "score": 0.005913826268649374
+  },
+  {
+   "name": "pycparser",
+   "score": 0.005808551267642222
+  },
+  {
+   "name": "jinja2",
+   "score": 0.005766946385760479
+  },
+  {
+   "name": "cryptography",
+   "score": 0.005607810542595829
+  },
+  {
+   "name": "pysocks",
+   "score": 0.0055893281802061835
+  },
+  {
+   "name": "python-dateutil",
+   "score": 0.005390871529280463
+  },
+  {
+   "name": "aiohttp",
+   "score": 0.005366884112405864
+  },
+  {
+   "name": "mcp",
+   "score": 0.005267427471433449
+  },
+  {
+   "name": "chardet",
+   "score": 0.0052606898311837146
+  },
+  {
+   "name": "lxml",
+   "score": 0.0052252321435448095
+  },
+  {
+   "name": "django",
+   "score": 0.005100736391713309
+  },
+  {
+   "name": "psutil",
+   "score": 0.00481232513154471
+  },
+  {
+   "name": "hypothesis",
+   "score": 0.004778616824381175
+  },
+  {
+   "name": "charset-normalizer",
+   "score": 0.004744105572883125
+  },
+  {
+   "name": "truststore",
+   "score": 0.004497171023292618
+  },
+  {
+   "name": "torch",
+   "score": 0.004455352474004047
+  },
+  {
+   "name": "beautifulsoup4",
+   "score": 0.00437657192585763
+  },
+  {
+   "name": "attrs",
+   "score": 0.004324283017614578
+  },
+  {
+   "name": "six",
+   "score": 0.004210622435044626
+  },
+  {
+   "name": "build",
+   "score": 0.004068875911336787
+  },
+  {
+   "name": "twine",
+   "score": 0.0040451800466853975
+  }
+ ],
+ "rq2_kcore_top50": [
+  {
+   "name": "agentos-platform",
+   "core": 28
+  },
+  {
+   "name": "lhotse",
+   "core": 28
+  },
+  {
+   "name": "world-model-optimizer",
+   "core": 28
+  },
+  {
+   "name": "libpysal",
+   "core": 28
+  },
+  {
+   "name": "opensearch-py",
+   "core": 28
+  },
+  {
+   "name": "icesat2db",
+   "core": 28
+  },
+  {
+   "name": "ibm-watsonx-ai",
+   "core": 28
+  },
+  {
+   "name": "neurosolidtg",
+   "core": 28
+  },
+  {
+   "name": "h11",
+   "core": 28
+  },
+  {
+   "name": "crawl4ai",
+   "core": 28
+  },
+  {
+   "name": "ignis-lfx",
+   "core": 28
+  },
+  {
+   "name": "oi-agent",
+   "core": 28
+  },
+  {
+   "name": "pdf2tex",
+   "core": 28
+  },
+  {
+   "name": "sphinx-book-theme",
+   "core": 28
+  },
+  {
+   "name": "cognia-ai",
+   "core": 28
+  },
+  {
+   "name": "databricks-sdk",
+   "core": 28
+  },
+  {
+   "name": "gptqmodel",
+   "core": 28
+  },
+  {
+   "name": "xshap",
+   "core": 28
+  },
+  {
+   "name": "iqm-pulse",
+   "core": 28
+  },
+  {
+   "name": "greenlet",
+   "core": 28
+  },
+  {
+   "name": "spflow",
+   "core": 28
+  },
+  {
+   "name": "sunpy",
+   "core": 28
+  },
+  {
+   "name": "shapely",
+   "core": 28
+  },
+  {
+   "name": "xgboost",
+   "core": 28
+  },
+  {
+   "name": "circles-file-iterator",
+   "core": 28
+  },
+  {
+   "name": "fastai",
+   "core": 28
+  },
+  {
+   "name": "auratrace",
+   "core": 28
+  },
+  {
+   "name": "musterai",
+   "core": 28
+  },
+  {
+   "name": "daytona",
+   "core": 28
+  },
+  {
+   "name": "pykx",
+   "core": 28
+  },
+  {
+   "name": "tornado",
+   "core": 28
+  },
+  {
+   "name": "wrapt",
+   "core": 28
+  },
+  {
+   "name": "asyncpg",
+   "core": 28
+  },
+  {
+   "name": "httpcore",
+   "core": 28
+  },
+  {
+   "name": "arize",
+   "core": 28
+  },
+  {
+   "name": "remove-ai-watermarks",
+   "core": 28
+  },
+  {
+   "name": "toolmateai",
+   "core": 28
+  },
+  {
+   "name": "pydantic-ai-slim",
+   "core": 28
+  },
+  {
+   "name": "port-ocean",
+   "core": 28
+  },
+  {
+   "name": "psycopg2-binary",
+   "core": 28
+  },
+  {
+   "name": "monai-physio",
+   "core": 28
+  },
+  {
+   "name": "gepa",
+   "core": 28
+  },
+  {
+   "name": "statika",
+   "core": 28
+  },
+  {
+   "name": "geopandas",
+   "core": 28
+  },
+  {
+   "name": "rasterio",
+   "core": 28
+  },
+  {
+   "name": "python-docx",
+   "core": 28
+  },
+  {
+   "name": "python-pptx",
+   "core": 28
+  },
+  {
+   "name": "iflow-mcp-rudycazabon-usd-mcp",
+   "core": 28
+  },
+  {
+   "name": "playwright",
+   "core": 28
+  },
+  {
+   "name": "aiofiles",
+   "core": 28
+  }
+ ],
+ "rq2_kcore_max": 28,
+ "rq2_indegree_top50": [
+  {
+   "name": "pytest",
+   "indegree": 8988
+  },
+  {
+   "name": "numpy",
+   "indegree": 7036
+  },
+  {
+   "name": "requests",
+   "indegree": 4985
+  },
+  {
+   "name": "pandas",
+   "indegree": 3988
+  },
+  {
+   "name": "pytest-cov",
+   "indegree": 3727
+  },
+  {
+   "name": "pydantic",
+   "indegree": 3639
+  },
+  {
+   "name": "ruff",
+   "indegree": 3229
+  },
+  {
+   "name": "typing-extensions",
+   "indegree": 3168
+  },
+  {
+   "name": "pyyaml",
+   "indegree": 3152
+  },
+  {
+   "name": "httpx",
+   "indegree": 2905
+  },
+  {
+   "name": "matplotlib",
+   "indegree": 2857
+  },
+  {
+   "name": "scipy",
+   "indegree": 2768
+  },
+  {
+   "name": "mypy",
+   "indegree": 2550
+  },
+  {
+   "name": "click",
+   "indegree": 2092
+  },
+  {
+   "name": "rich",
+   "indegree": 1959
+  },
+  {
+   "name": "sphinx",
+   "indegree": 1853
+  },
+  {
+   "name": "black",
+   "indegree": 1804
+  },
+  {
+   "name": "tqdm",
+   "indegree": 1781
+  },
+  {
+   "name": "pytest-asyncio",
+   "indegree": 1740
+  },
+  {
+   "name": "pillow",
+   "indegree": 1685
+  },
+  {
+   "name": "torch",
+   "indegree": 1671
+  },
+  {
+   "name": "build",
+   "indegree": 1496
+  },
+  {
+   "name": "scikit-learn",
+   "indegree": 1466
+  },
+  {
+   "name": "twine",
+   "indegree": 1401
+  },
+  {
+   "name": "python-dotenv",
+   "indegree": 1369
+  },
+  {
+   "name": "mcp",
+   "indegree": 1356
+  },
+  {
+   "name": "fastapi",
+   "indegree": 1345
+  },
+  {
+   "name": "typer",
+   "indegree": 1302
+  },
+  {
+   "name": "uvicorn",
+   "indegree": 1279
+  },
+  {
+   "name": "pre-commit",
+   "indegree": 1270
+  },
+  {
+   "name": "flake8",
+   "indegree": 1177
+  },
+  {
+   "name": "packaging",
+   "indegree": 1163
+  },
+  {
+   "name": "jinja2",
+   "indegree": 1119
+  },
+  {
+   "name": "aiohttp",
+   "indegree": 1104
+  },
+  {
+   "name": "cryptography",
+   "indegree": 1076
+  },
+  {
+   "name": "coverage",
+   "indegree": 968
+  },
+  {
+   "name": "openai",
+   "indegree": 912
+  },
+  {
+   "name": "psutil",
+   "indegree": 897
+  },
+  {
+   "name": "setuptools",
+   "indegree": 866
+  },
+  {
+   "name": "python-dateutil",
+   "indegree": 810
+  },
+  {
+   "name": "sqlalchemy",
+   "indegree": 790
+  },
+  {
+   "name": "sphinx-rtd-theme",
+   "indegree": 788
+  },
+  {
+   "name": "odoo",
+   "indegree": 784
+  },
+  {
+   "name": "beautifulsoup4",
+   "indegree": 750
+  },
+  {
+   "name": "transformers",
+   "indegree": 750
+  },
+  {
+   "name": "isort",
+   "indegree": 749
+  },
+  {
+   "name": "urllib3",
+   "indegree": 748
+  },
+  {
+   "name": "boto3",
+   "indegree": 740
+  },
+  {
+   "name": "pyarrow",
+   "indegree": 739
+  },
+  {
+   "name": "six",
+   "indegree": 714
+  }
+ ],
+ "rq4": [
+  {
+   "name": "pytest",
+   "indegree": 8988,
+   "transitive_dependents": 26775
+  },
+  {
+   "name": "numpy",
+   "indegree": 7036,
+   "transitive_dependents": 27465
+  },
+  {
+   "name": "requests",
+   "indegree": 4985,
+   "transitive_dependents": 26775
+  },
+  {
+   "name": "pandas",
+   "indegree": 3988,
+   "transitive_dependents": 26775
+  },
+  {
+   "name": "pytest-cov",
+   "indegree": 3727,
+   "transitive_dependents": 26775
+  },
+  {
+   "name": "pydantic",
+   "indegree": 3639,
+   "transitive_dependents": 26775
+  },
+  {
+   "name": "ruff",
+   "indegree": 3229,
+   "transitive_dependents": 26788
+  },
+  {
+   "name": "typing-extensions",
+   "indegree": 3168,
+   "transitive_dependents": 28642
+  },
+  {
+   "name": "pyyaml",
+   "indegree": 3152,
+   "transitive_dependents": 26999
+  },
+  {
+   "name": "httpx",
+   "indegree": 2905,
+   "transitive_dependents": 26951
+  },
+  {
+   "name": "matplotlib",
+   "indegree": 2857,
+   "transitive_dependents": 26775
+  },
+  {
+   "name": "scipy",
+   "indegree": 2768,
+   "transitive_dependents": 26775
+  },
+  {
+   "name": "mypy",
+   "indegree": 2550,
+   "transitive_dependents": 26775
+  },
+  {
+   "name": "click",
+   "indegree": 2092,
+   "transitive_dependents": 27019
+  },
+  {
+   "name": "rich",
+   "indegree": 1959,
+   "transitive_dependents": 26775
+  },
+  {
+   "name": "sphinx",
+   "indegree": 1853,
+   "transitive_dependents": 26775
+  },
+  {
+   "name": "black",
+   "indegree": 1804,
+   "transitive_dependents": 26775
+  },
+  {
+   "name": "tqdm",
+   "indegree": 1781,
+   "transitive_dependents": 26775
+  },
+  {
+   "name": "pytest-asyncio",
+   "indegree": 1740,
+   "transitive_dependents": 26775
+  },
+  {
+   "name": "pillow",
+   "indegree": 1685,
+   "transitive_dependents": 26775
+  }
+ ],
+ "rq3": {
+  "byYear": [
+   {
+    "year": 2005,
+    "newPkgs": 9,
+    "versions": 350
+   },
+   {
+    "year": 2006,
+    "newPkgs": 43,
+    "versions": 2483
+   },
+   {
+    "year": 2007,
+    "newPkgs": 93,
+    "versions": 3295
+   },
+   {
+    "year": 2008,
+    "newPkgs": 130,
+    "versions": 4238
+   },
+   {
+    "year": 2009,
+    "newPkgs": 212,
+    "versions": 8459
+   },
+   {
+    "year": 2010,
+    "newPkgs": 276,
+    "versions": 9396
+   },
+   {
+    "year": 2011,
+    "newPkgs": 312,
+    "versions": 10404
+   },
+   {
+    "year": 2012,
+    "newPkgs": 507,
+    "versions": 17075
+   },
+   {
+    "year": 2013,
+    "newPkgs": 713,
+    "versions": 22104
+   },
+   {
+    "year": 2014,
+    "newPkgs": 825,
+    "versions": 21069
+   },
+   {
+    "year": 2015,
+    "newPkgs": 1072,
+    "versions": 25831
+   },
+   {
+    "year": 2016,
+    "newPkgs": 1287,
+    "versions": 30646
+   },
+   {
+    "year": 2017,
+    "newPkgs": 1396,
+    "versions": 38479
+   },
+   {
+    "year": 2018,
+    "newPkgs": 1976,
+    "versions": 52363
+   },
+   {
+    "year": 2019,
+    "newPkgs": 2732,
+    "versions": 211438
+   },
+   {
+    "year": 2020,
+    "newPkgs": 3249,
+    "versions": 108888
+   },
+   {
+    "year": 2021,
+    "newPkgs": 3511,
+    "versions": 84888
+   },
+   {
+    "year": 2022,
+    "newPkgs": 3874,
+    "versions": 96842
+   },
+   {
+    "year": 2023,
+    "newPkgs": 3988,
+    "versions": 84310
+   },
+   {
+    "year": 2024,
+    "newPkgs": 4703,
+    "versions": 77500
+   },
+   {
+    "year": 2025,
+    "newPkgs": 5785,
+    "versions": 72567
+   },
+   {
+    "year": 2026,
+    "newPkgs": 11424,
+    "versions": 87982
+   }
+  ],
+  "depsByVersion": [],
+  "historical": {
+   "pytest": {
+    "series": [
+     {
+      "version": "2.0.0",
+      "date": "2010-11-25T21:00:27.000Z",
+      "deps": 0
+     },
+     {
+      "version": "2.3.0",
+      "date": "2012-10-19T09:43:22.000Z",
+      "deps": 0
+     },
+     {
+      "version": "2.6.2",
+      "date": "2014-09-05T11:46:31.000Z",
+      "deps": 0
+     },
+     {
+      "version": "2.8.6",
+      "date": "2016-01-22T19:43:43.000Z",
+      "deps": 3
+     },
+     {
+      "version": "3.1.1",
+      "date": "2017-05-31T11:53:02.000Z",
+      "deps": 4
+     },
+     {
+      "version": "3.4.2",
+      "date": "2018-03-05T22:35:34.000Z",
+      "deps": 7
+     },
+     {
+      "version": "3.8.0",
+      "date": "2018-09-06T12:14:02.000Z",
+      "deps": 10
+     },
+     {
+      "version": "4.2.1",
+      "date": "2019-02-13T10:38:54.000Z",
+      "deps": 15
+     },
+     {
+      "version": "4.6.5",
+      "date": "2019-08-05T18:04:38.000Z",
+      "deps": 18
+     },
+     {
+      "version": "4.6.7",
+      "date": "2019-12-06T01:44:15.000Z",
+      "deps": 18
+     },
+     {
+      "version": "6.0.0",
+      "date": "2020-07-28T19:58:49.000Z",
+      "deps": 18
+     },
+     {
+      "version": "7.0.1",
+      "date": "2022-02-11T18:47:56.000Z",
+      "deps": 16
+     },
+     {
+      "version": "7.4.2",
+      "date": "2023-09-07T18:45:52.000Z",
+      "deps": 16
+     },
+     {
+      "version": "8.3.1",
+      "date": "2024-07-20T16:24:59.000Z",
+      "deps": 14
+     },
+     {
+      "version": "9.2.0",
+      "date": "2026-10-27T21:30:19.000Z",
+      "deps": 20
+     }
+    ]
+   },
+   "numpy": {
+    "series": [
+     {
+      "version": "1.3.0",
+      "date": "2009-04-06T06:19:25.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.8.0",
+      "date": "2013-10-30T22:34:42.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.10.4",
+      "date": "2016-01-07T02:41:56.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.14.0",
+      "date": "2018-01-07T00:38:16.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.14.6",
+      "date": "2018-09-23T17:10:53.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.16.5",
+      "date": "2019-08-28T01:33:24.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.18.4",
+      "date": "2020-05-03T15:33:51.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.20.2",
+      "date": "2021-03-27T22:39:17.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.22.1",
+      "date": "2022-01-14T18:53:50.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.23.5",
+      "date": "2022-11-20T01:24:45.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.26.1",
+      "date": "2023-10-14T19:47:00.000Z",
+      "deps": 0
+     },
+     {
+      "version": "2.1.2",
+      "date": "2024-10-05T18:39:34.000Z",
+      "deps": 0
+     },
+     {
+      "version": "2.3.1",
+      "date": "2025-06-21T12:20:31.000Z",
+      "deps": 0
+     },
+     {
+      "version": "2.4.4",
+      "date": "2026-03-29T13:20:46.000Z",
+      "deps": 0
+     },
+     {
+      "version": "2.6.0rc1",
+      "date": "2026-12-08T10:06:37.000Z",
+      "deps": 0
+     }
+    ]
+   },
+   "requests": {
+    "series": [
+     {
+      "version": "0.2.0",
+      "date": "2011-02-14T08:49:42.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.4.1",
+      "date": "2011-05-25T18:54:05.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.7.1",
+      "date": "2011-10-23T21:19:22.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.8.5",
+      "date": "2011-12-14T16:43:21.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.10.2",
+      "date": "2012-02-15T09:48:52.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.13.2",
+      "date": "2012-06-29T02:37:41.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.0.0",
+      "date": "2012-12-17T15:00:05.000Z",
+      "deps": 0
+     },
+     {
+      "version": "2.0.1",
+      "date": "2013-11-15T19:12:20.000Z",
+      "deps": 0
+     },
+     {
+      "version": "2.5.2",
+      "date": "2015-02-23T22:37:39.000Z",
+      "deps": 3
+     },
+     {
+      "version": "2.10.0",
+      "date": "2016-04-29T22:12:39.000Z",
+      "deps": 4
+     },
+     {
+      "version": "2.14.2",
+      "date": "2017-05-10T14:05:39.000Z",
+      "deps": 5
+     },
+     {
+      "version": "2.17.3",
+      "date": "2017-05-29T21:53:19.000Z",
+      "deps": 9
+     },
+     {
+      "version": "2.22.0",
+      "date": "2019-05-16T14:37:14.000Z",
+      "deps": 9
+     },
+     {
+      "version": "2.29.0",
+      "date": "2023-04-26T15:24:31.000Z",
+      "deps": 6
+     },
+     {
+      "version": "2.34.2",
+      "date": "2026-05-14T19:25:26.000Z",
+      "deps": 6
+     }
+    ]
+   },
+   "pandas": {
+    "series": [
+     {
+      "version": "0.1.0",
+      "date": "2009-12-25T23:58:31.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.6.0",
+      "date": "2011-11-26T04:23:05.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.9.1",
+      "date": "2012-11-15T00:41:47.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.14.1",
+      "date": "2014-07-10T23:59:03.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.18.0",
+      "date": "2016-03-12T15:44:29.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.21.0",
+      "date": "2017-10-28T18:51:31.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.24.0",
+      "date": "2019-01-25T21:22:12.000Z",
+      "deps": 3
+     },
+     {
+      "version": "1.0.2",
+      "date": "2020-03-15T14:00:55.000Z",
+      "deps": 6
+     },
+     {
+      "version": "1.1.5",
+      "date": "2020-12-07T15:10:50.000Z",
+      "deps": 6
+     },
+     {
+      "version": "1.3.1",
+      "date": "2021-07-25T12:25:24.000Z",
+      "deps": 6
+     },
+     {
+      "version": "1.4.4",
+      "date": "2022-08-31T12:19:12.000Z",
+      "deps": 9
+     },
+     {
+      "version": "2.1.0",
+      "date": "2023-08-30T13:13:55.000Z",
+      "deps": 78
+     },
+     {
+      "version": "2.2.3",
+      "date": "2024-09-20T13:09:30.000Z",
+      "deps": 85
+     },
+     {
+      "version": "3.0.1",
+      "date": "2026-02-17T22:19:43.000Z",
+      "deps": 84
+     },
+     {
+      "version": "3.1.2",
+      "date": "2026-11-30T17:13:53.000Z",
+      "deps": 48
+     }
+    ]
+   },
+   "pytest-cov": {
+    "series": [
+     {
+      "version": "0.6.0",
+      "date": "2010-04-25T03:43:13.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.9.0",
+      "date": "2010-04-29T11:24:06.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.13.0",
+      "date": "2010-05-25T11:23:52.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.1.0",
+      "date": "2010-08-03T13:09:46.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.5.0",
+      "date": "2011-07-25T12:26:32.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.8.0",
+      "date": "2014-08-22T20:32:46.000Z",
+      "deps": 0
+     },
+     {
+      "version": "2.2.0",
+      "date": "2015-10-04T13:36:01.000Z",
+      "deps": 2
+     },
+     {
+      "version": "2.4.0",
+      "date": "2016-10-10T19:32:03.000Z",
+      "deps": 2
+     },
+     {
+      "version": "2.6.1",
+      "date": "2019-01-07T00:56:05.000Z",
+      "deps": 2
+     },
+     {
+      "version": "2.8.1",
+      "date": "2019-10-05T15:02:28.000Z",
+      "deps": 7
+     },
+     {
+      "version": "2.10.1",
+      "date": "2020-08-14T17:21:19.000Z",
+      "deps": 8
+     },
+     {
+      "version": "2.12.1",
+      "date": "2021-06-01T17:24:42.000Z",
+      "deps": 9
+     },
+     {
+      "version": "5.0.0",
+      "date": "2024-03-24T20:16:32.000Z",
+      "deps": 7
+     },
+     {
+      "version": "6.2.0",
+      "date": "2025-06-11T21:55:00.000Z",
+      "deps": 7
+     },
+     {
+      "version": "7.1.0",
+      "date": "2026-03-21T20:11:14.000Z",
+      "deps": 6
+     }
+    ]
+   },
+   "pydantic": {
+    "series": [
+     {
+      "version": "0.0.1",
+      "date": "2017-05-03T20:58:46.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.6.1",
+      "date": "2017-11-08T14:45:41.000Z",
+      "deps": 2
+     },
+     {
+      "version": "0.13.0",
+      "date": "2018-08-25T16:24:04.000Z",
+      "deps": 2
+     },
+     {
+      "version": "0.22.0",
+      "date": "2019-03-29T10:28:56.000Z",
+      "deps": 3
+     },
+     {
+      "version": "0.32.2",
+      "date": "2019-08-17T19:28:56.000Z",
+      "deps": 4
+     },
+     {
+      "version": "1.7.2",
+      "date": "2020-11-01T15:49:42.000Z",
+      "deps": 4
+     },
+     {
+      "version": "1.10.0",
+      "date": "2022-08-30T16:39:15.000Z",
+      "deps": 3
+     },
+     {
+      "version": "2.0.0b3",
+      "date": "2023-06-17T07:12:10.000Z",
+      "deps": 4
+     },
+     {
+      "version": "1.10.13",
+      "date": "2023-09-27T17:44:17.000Z",
+      "deps": 3
+     },
+     {
+      "version": "2.7.0b1",
+      "date": "2024-04-03T19:12:20.000Z",
+      "deps": 4
+     },
+     {
+      "version": "2.9.0",
+      "date": "2024-09-05T16:23:47.000Z",
+      "deps": 6
+     },
+     {
+      "version": "2.11.0a1",
+      "date": "2025-01-30T18:43:57.000Z",
+      "deps": 5
+     },
+     {
+      "version": "1.10.23",
+      "date": "2025-09-13T02:39:33.000Z",
+      "deps": 3
+     },
+     {
+      "version": "2.13.0b3",
+      "date": "2026-03-31T06:51:50.000Z",
+      "deps": 6
+     },
+     {
+      "version": "2.14.4",
+      "date": "2026-11-19T12:57:37.000Z",
+      "deps": 6
+     }
+    ]
+   },
+   "ruff": {
+    "series": [
+     {
+      "version": "0.0.13",
+      "date": "2022-08-27T22:26:26.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.0.48",
+      "date": "2022-09-29T21:14:44.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.0.80",
+      "date": "2022-10-17T22:09:44.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.0.113",
+      "date": "2022-11-12T04:14:48.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.0.146",
+      "date": "2022-11-29T04:20:38.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.0.177",
+      "date": "2022-12-12T04:02:00.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.0.210",
+      "date": "2023-01-04T13:07:58.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.0.242",
+      "date": "2023-02-06T22:10:34.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.0.274",
+      "date": "2023-06-21T03:49:13.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.1.12",
+      "date": "2024-01-11T22:47:20.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.5.4",
+      "date": "2024-07-20T18:02:03.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.9.5",
+      "date": "2025-02-06T19:46:49.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.12.10",
+      "date": "2025-08-21T18:22:54.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.15.9",
+      "date": "2026-04-02T18:17:02.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.17.6",
+      "date": "2026-11-19T15:56:09.000Z",
+      "deps": 0
+     }
+    ]
+   },
+   "typing-extensions": {
+    "series": [
+     {
+      "version": "3.6.2",
+      "date": "2017-09-17T12:25:19.000Z",
+      "deps": 1
+     },
+     {
+      "version": "3.6.6",
+      "date": "2018-10-06T22:03:25.000Z",
+      "deps": 0
+     },
+     {
+      "version": "3.7.4.2",
+      "date": "2020-04-02T17:40:29.000Z",
+      "deps": 1
+     },
+     {
+      "version": "3.10.0.1",
+      "date": "2021-08-29T15:53:53.000Z",
+      "deps": 1
+     },
+     {
+      "version": "4.1.0",
+      "date": "2022-02-12T21:35:42.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.4.0",
+      "date": "2022-10-06T22:40:00.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.6.1",
+      "date": "2023-05-24T03:13:13.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.7.0",
+      "date": "2023-06-28T21:00:52.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.9.0rc1",
+      "date": "2023-11-29T18:15:58.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.10.0",
+      "date": "2024-02-25T22:12:47.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.12.0rc1",
+      "date": "2024-05-16T19:58:42.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.13.0rc1",
+      "date": "2025-03-18T18:04:00.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.13.2",
+      "date": "2025-04-10T14:19:03.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.15.0rc1",
+      "date": "2025-08-18T14:31:07.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.16.0",
+      "date": "2026-07-02T08:40:04.000Z",
+      "deps": 0
+     }
+    ]
+   },
+   "pyyaml": {
+    "series": [
+     {
+      "version": "3.10.0",
+      "date": "2011-07-01T22:59:26.000Z",
+      "deps": 0
+     },
+     {
+      "version": "3.12.0",
+      "date": "2016-08-29T00:15:37.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.2.0b2",
+      "date": "2018-06-29T18:13:48.000Z",
+      "deps": 0
+     },
+     {
+      "version": "3.13.0b1",
+      "date": "2018-07-03T01:39:07.000Z",
+      "deps": 0
+     },
+     {
+      "version": "3.13.0",
+      "date": "2018-07-05T22:52:16.000Z",
+      "deps": 0
+     },
+     {
+      "version": "5.1.0b3",
+      "date": "2019-02-28T02:48:43.000Z",
+      "deps": 0
+     },
+     {
+      "version": "5.1.0",
+      "date": "2019-03-13T16:35:50.000Z",
+      "deps": 0
+     },
+     {
+      "version": "5.2.0b1",
+      "date": "2019-11-26T19:16:00.000Z",
+      "deps": 0
+     },
+     {
+      "version": "5.3.0b1",
+      "date": "2019-12-21T22:09:01.000Z",
+      "deps": 0
+     },
+     {
+      "version": "5.3.1",
+      "date": "2020-03-18T21:41:21.000Z",
+      "deps": 0
+     },
+     {
+      "version": "5.4.0b2",
+      "date": "2021-01-14T21:55:34.000Z",
+      "deps": 0
+     },
+     {
+      "version": "5.4.1",
+      "date": "2021-01-20T22:07:55.000Z",
+      "deps": 0
+     },
+     {
+      "version": "6.0.0",
+      "date": "2022-09-13T22:12:03.000Z",
+      "deps": 0
+     },
+     {
+      "version": "6.0.2rc1",
+      "date": "2024-06-10T23:30:20.000Z",
+      "deps": 0
+     },
+     {
+      "version": "6.0.4",
+      "date": "2026-11-20T23:36:29.000Z",
+      "deps": 0
+     }
+    ]
+   },
+   "httpx": {
+    "series": [
+     {
+      "version": "0.6.7",
+      "date": "2019-07-19T14:23:35.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.7.3",
+      "date": "2019-09-20T19:06:58.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.7.8",
+      "date": "2019-11-19T21:06:50.000Z",
+      "deps": 7
+     },
+     {
+      "version": "0.9.4",
+      "date": "2019-12-13T10:45:04.000Z",
+      "deps": 8
+     },
+     {
+      "version": "0.11.1",
+      "date": "2020-01-17T21:32:42.000Z",
+      "deps": 9
+     },
+     {
+      "version": "0.13.0",
+      "date": "2020-05-22T08:43:57.000Z",
+      "deps": 7
+     },
+     {
+      "version": "0.14.1",
+      "date": "2020-08-11T11:05:34.000Z",
+      "deps": 7
+     },
+     {
+      "version": "0.15.3",
+      "date": "2020-09-24T09:41:00.000Z",
+      "deps": 6
+     },
+     {
+      "version": "0.17.0",
+      "date": "2021-02-28T16:10:02.000Z",
+      "deps": 6
+     },
+     {
+      "version": "0.19.0",
+      "date": "2021-08-19T11:38:42.000Z",
+      "deps": 9
+     },
+     {
+      "version": "0.22.0",
+      "date": "2022-01-26T14:50:22.000Z",
+      "deps": 13
+     },
+     {
+      "version": "0.24.0",
+      "date": "2023-04-11T10:01:39.000Z",
+      "deps": 11
+     },
+     {
+      "version": "0.27.0",
+      "date": "2024-02-21T13:07:50.000Z",
+      "deps": 12
+     },
+     {
+      "version": "1.0.0.dev1",
+      "date": "2025-07-02T18:49:48.000Z",
+      "deps": 2
+     },
+     {
+      "version": "0.29.0",
+      "date": "2026-11-26T15:58:35.000Z",
+      "deps": 12
+     }
+    ]
+   },
+   "matplotlib": {
+    "series": [
+     {
+      "version": "0.86.0",
+      "date": "2006-01-09T14:02:01.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.3.1",
+      "date": "2014-02-09T17:51:59.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.3.0",
+      "date": "2015-10-12T16:51:39.000Z",
+      "deps": 0
+     },
+     {
+      "version": "2.0.0b4",
+      "date": "2016-09-09T20:06:49.000Z",
+      "deps": 0
+     },
+     {
+      "version": "2.1.1",
+      "date": "2017-12-12T03:02:09.000Z",
+      "deps": 0
+     },
+     {
+      "version": "3.0.1",
+      "date": "2018-10-25T19:36:01.000Z",
+      "deps": 5
+     },
+     {
+      "version": "3.2.0rc1",
+      "date": "2019-10-25T03:58:24.000Z",
+      "deps": 5
+     },
+     {
+      "version": "3.3.0rc1",
+      "date": "2020-06-18T22:20:43.000Z",
+      "deps": 6
+     },
+     {
+      "version": "3.4.0rc3",
+      "date": "2021-03-11T05:41:24.000Z",
+      "deps": 6
+     },
+     {
+      "version": "3.5.1",
+      "date": "2021-12-11T08:22:21.000Z",
+      "deps": 8
+     },
+     {
+      "version": "3.6.3",
+      "date": "2023-01-12T02:23:11.000Z",
+      "deps": 9
+     },
+     {
+      "version": "3.8.1",
+      "date": "2023-11-01T00:42:23.000Z",
+      "deps": 10
+     },
+     {
+      "version": "3.9.1.post1",
+      "date": "2024-08-06T22:00:51.000Z",
+      "deps": 15
+     },
+     {
+      "version": "3.10.5",
+      "date": "2025-07-31T18:08:59.000Z",
+      "deps": 13
+     },
+     {
+      "version": "3.11.2",
+      "date": "2026-09-11T19:04:09.000Z",
+      "deps": 9
+     }
+    ]
+   },
+   "scipy": {
+    "series": [
+     {
+      "version": "0.8.0",
+      "date": "2010-07-27T18:45:05.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.13.0",
+      "date": "2013-10-19T21:23:08.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.15.1",
+      "date": "2015-01-18T18:11:58.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.19.0",
+      "date": "2017-03-09T15:10:29.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.3.0",
+      "date": "2019-05-17T18:07:30.000Z",
+      "deps": 1
+     },
+     {
+      "version": "1.2.3",
+      "date": "2020-01-21T17:38:04.000Z",
+      "deps": 1
+     },
+     {
+      "version": "1.6.1",
+      "date": "2021-02-18T02:36:06.000Z",
+      "deps": 1
+     },
+     {
+      "version": "1.8.0rc2",
+      "date": "2021-12-21T17:28:29.000Z",
+      "deps": 1
+     },
+     {
+      "version": "1.9.0rc3",
+      "date": "2022-07-23T22:13:38.000Z",
+      "deps": 1
+     },
+     {
+      "version": "1.10.0",
+      "date": "2023-01-03T22:34:48.000Z",
+      "deps": 24
+     },
+     {
+      "version": "1.11.4",
+      "date": "2023-11-18T21:03:21.000Z",
+      "deps": 29
+     },
+     {
+      "version": "1.14.0rc2",
+      "date": "2024-06-15T23:03:54.000Z",
+      "deps": 35
+     },
+     {
+      "version": "1.15.2",
+      "date": "2025-02-17T00:33:22.000Z",
+      "deps": 37
+     },
+     {
+      "version": "1.16.3",
+      "date": "2025-10-28T17:36:46.000Z",
+      "deps": 38
+     },
+     {
+      "version": "1.18.1",
+      "date": "2026-08-21T23:25:53.000Z",
+      "deps": 40
+     }
+    ]
+   },
+   "mypy": {
+    "series": [
+     {
+      "version": "0.1.0",
+      "date": "2009-09-09T17:34:48.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.20.0",
+      "date": "2009-09-23T12:26:13.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.229.0",
+      "date": "2009-10-08T13:14:18.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.239.0",
+      "date": "2009-11-08T08:04:22.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.470.0",
+      "date": "2017-01-13T19:48:18.000Z",
+      "deps": 2
+     },
+     {
+      "version": "0.560.0",
+      "date": "2017-12-15T18:08:02.000Z",
+      "deps": 3
+     },
+     {
+      "version": "0.660.0",
+      "date": "2019-01-16T23:58:50.000Z",
+      "deps": 4
+     },
+     {
+      "version": "0.760.0",
+      "date": "2019-12-17T20:06:27.000Z",
+      "deps": 4
+     },
+     {
+      "version": "0.901.0",
+      "date": "2021-06-08T22:31:55.000Z",
+      "deps": 6
+     },
+     {
+      "version": "0.950.0",
+      "date": "2022-04-27T16:57:24.000Z",
+      "deps": 7
+     },
+     {
+      "version": "1.1.1",
+      "date": "2023-03-07T02:13:00.000Z",
+      "deps": 8
+     },
+     {
+      "version": "1.7.1",
+      "date": "2023-11-23T18:01:21.000Z",
+      "deps": 7
+     },
+     {
+      "version": "1.13.0",
+      "date": "2024-10-22T21:55:16.000Z",
+      "deps": 8
+     },
+     {
+      "version": "1.19.0",
+      "date": "2025-11-28T15:48:08.000Z",
+      "deps": 10
+     },
+     {
+      "version": "2.4.1",
+      "date": "2026-10-28T19:22:42.000Z",
+      "deps": 12
+     }
+    ]
+   },
+   "click": {
+    "series": [
+     {
+      "version": "0.1.0",
+      "date": "2014-04-28T11:24:09.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.5.0",
+      "date": "2014-05-06T22:04:10.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.1.0",
+      "date": "2014-05-23T18:31:44.000Z",
+      "deps": 0
+     },
+     {
+      "version": "2.3.0",
+      "date": "2014-07-03T09:38:17.000Z",
+      "deps": 0
+     },
+     {
+      "version": "3.1.0",
+      "date": "2014-08-13T07:19:47.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.1.0",
+      "date": "2015-07-14T17:48:16.000Z",
+      "deps": 0
+     },
+     {
+      "version": "6.2.0",
+      "date": "2015-11-27T17:43:12.000Z",
+      "deps": 0
+     },
+     {
+      "version": "6.7.0.dev0",
+      "date": "2017-01-06T22:40:24.000Z",
+      "deps": 0
+     },
+     {
+      "version": "7.1.1",
+      "date": "2020-03-09T18:50:57.000Z",
+      "deps": 0
+     },
+     {
+      "version": "8.0.1",
+      "date": "2021-05-19T21:00:32.000Z",
+      "deps": 2
+     },
+     {
+      "version": "8.1.0",
+      "date": "2022-03-28T17:37:48.000Z",
+      "deps": 2
+     },
+     {
+      "version": "8.1.5",
+      "date": "2023-07-13T15:07:09.000Z",
+      "deps": 2
+     },
+     {
+      "version": "8.2.0",
+      "date": "2025-05-10T22:21:01.000Z",
+      "deps": 1
+     },
+     {
+      "version": "8.3.3",
+      "date": "2026-04-22T15:11:25.000Z",
+      "deps": 1
+     },
+     {
+      "version": "8.5.1",
+      "date": "2026-11-06T17:36:59.000Z",
+      "deps": 0
+     }
+    ]
+   },
+   "rich": {
+    "series": [
+     {
+      "version": "0.1.0",
+      "date": "2019-11-10T15:57:05.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.7.1",
+      "date": "2020-03-13T16:53:21.000Z",
+      "deps": 6
+     },
+     {
+      "version": "0.8.12",
+      "date": "2020-04-21T08:31:26.000Z",
+      "deps": 6
+     },
+     {
+      "version": "1.1.8",
+      "date": "2020-05-20T16:24:05.000Z",
+      "deps": 6
+     },
+     {
+      "version": "2.2.4",
+      "date": "2020-06-21T11:33:32.000Z",
+      "deps": 6
+     },
+     {
+      "version": "3.3.2",
+      "date": "2020-07-14T20:17:12.000Z",
+      "deps": 7
+     },
+     {
+      "version": "6.0.0",
+      "date": "2020-08-25T16:28:14.000Z",
+      "deps": 6
+     },
+     {
+      "version": "9.5.1",
+      "date": "2020-12-18T18:26:17.000Z",
+      "deps": 6
+     },
+     {
+      "version": "9.12.3",
+      "date": "2021-02-28T10:41:25.000Z",
+      "deps": 6
+     },
+     {
+      "version": "10.8.0",
+      "date": "2021-08-28T15:25:00.000Z",
+      "deps": 6
+     },
+     {
+      "version": "10.16.0",
+      "date": "2021-12-12T11:10:28.000Z",
+      "deps": 6
+     },
+     {
+      "version": "12.4.2",
+      "date": "2022-05-23T08:57:58.000Z",
+      "deps": 5
+     },
+     {
+      "version": "13.3.1",
+      "date": "2023-01-28T10:17:10.000Z",
+      "deps": 4
+     },
+     {
+      "version": "13.8.0",
+      "date": "2024-08-26T16:12:25.000Z",
+      "deps": 4
+     },
+     {
+      "version": "15.0.0",
+      "date": "2026-04-12T08:24:02.000Z",
+      "deps": 3
+     }
+    ]
+   },
+   "sphinx": {
+    "series": [
+     {
+      "version": "0.1.61611",
+      "date": "2008-03-21T17:23:21.000Z",
+      "deps": 0
+     },
+     {
+      "version": "0.6.1",
+      "date": "2009-03-26T19:28:00.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.0.8",
+      "date": "2011-09-23T21:58:04.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.3.2",
+      "date": "2015-11-29T13:38:49.000Z",
+      "deps": 14
+     },
+     {
+      "version": "1.5.0a2",
+      "date": "2016-10-17T12:32:33.000Z",
+      "deps": 16
+     },
+     {
+      "version": "1.6.6",
+      "date": "2018-01-08T12:39:43.000Z",
+      "deps": 19
+     },
+     {
+      "version": "1.8.2",
+      "date": "2018-11-11T06:09:28.000Z",
+      "deps": 25
+     },
+     {
+      "version": "2.4.1",
+      "date": "2020-02-11T14:10:46.000Z",
+      "deps": 25
+     },
+     {
+      "version": "3.4.0",
+      "date": "2020-12-20T12:27:42.000Z",
+      "deps": 27
+     },
+     {
+      "version": "4.1.2",
+      "date": "2021-07-26T17:14:02.000Z",
+      "deps": 30
+     },
+     {
+      "version": "5.2.2",
+      "date": "2022-09-27T14:56:30.000Z",
+      "deps": 32
+     },
+     {
+      "version": "7.1.1",
+      "date": "2023-07-27T20:41:29.000Z",
+      "deps": 30
+     },
+     {
+      "version": "7.4.0",
+      "date": "2024-07-15T05:11:33.000Z",
+      "deps": 33
+     },
+     {
+      "version": "8.2.0rc2",
+      "date": "2025-02-18T00:39:38.000Z",
+      "deps": 38
+     },
+     {
+      "version": "9.2.0",
+      "date": "2026-10-21T00:05:12.000Z",
+      "deps": 18
+     }
+    ]
+   },
+   "black": {
+    "series": [
+     {
+      "version": "18.3.0a0",
+      "date": "2018-03-14T21:30:34.000Z",
+      "deps": 2
+     },
+     {
+      "version": "18.4.0a0",
+      "date": "2018-04-01T07:30:27.000Z",
+      "deps": 2
+     },
+     {
+      "version": "18.5.0b0",
+      "date": "2018-05-18T06:20:54.000Z",
+      "deps": 3
+     },
+     {
+      "version": "18.6.0b3",
+      "date": "2018-06-20T19:02:25.000Z",
+      "deps": 4
+     },
+     {
+      "version": "20.8.0b1",
+      "date": "2020-08-26T15:52:20.000Z",
+      "deps": 0
+     },
+     {
+      "version": "21.5.0b1",
+      "date": "2021-05-10T15:11:11.000Z",
+      "deps": 13
+     },
+     {
+      "version": "21.9.0b0",
+      "date": "2021-09-14T02:25:24.000Z",
+      "deps": 17
+     },
+     {
+      "version": "22.6.0",
+      "date": "2022-06-28T00:39:54.000Z",
+      "deps": 13
+     },
+     {
+      "version": "23.1.0",
+      "date": "2023-02-01T02:54:29.000Z",
+      "deps": 13
+     },
+     {
+      "version": "23.10.0",
+      "date": "2023-10-17T16:14:25.000Z",
+      "deps": 12
+     },
+     {
+      "version": "23.12.1",
+      "date": "2023-12-22T23:06:14.000Z",
+      "deps": 13
+     },
+     {
+      "version": "24.4.1",
+      "date": "2024-04-24T15:17:55.000Z",
+      "deps": 13
+     },
+     {
+      "version": "25.9.0",
+      "date": "2025-09-19T00:27:35.000Z",
+      "deps": 13
+     },
+     {
+      "version": "26.3.0",
+      "date": "2026-03-06T17:46:43.000Z",
+      "deps": 14
+     },
+     {
+      "version": "26.12.0",
+      "date": "2026-12-06T03:39:41.000Z",
+      "deps": 12
+     }
+    ]
+   },
+   "tqdm": {
+    "series": [
+     {
+      "version": "1.0.0",
+      "date": "2013-10-26T20:06:45.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.4.0",
+      "date": "2016-04-07T18:25:23.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.7.4",
+      "date": "2016-06-04T14:11:51.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.11.2",
+      "date": "2017-01-24T00:02:10.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.19.2",
+      "date": "2017-10-08T23:34:15.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.23.1",
+      "date": "2018-04-25T17:29:27.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.29.0",
+      "date": "2019-01-06T21:30:08.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.36.0",
+      "date": "2019-09-17T17:18:54.000Z",
+      "deps": 4
+     },
+     {
+      "version": "4.42.1",
+      "date": "2020-02-03T15:38:05.000Z",
+      "deps": 4
+     },
+     {
+      "version": "4.48.2",
+      "date": "2020-08-03T16:37:25.000Z",
+      "deps": 4
+     },
+     {
+      "version": "4.55.1",
+      "date": "2021-01-02T16:30:40.000Z",
+      "deps": 4
+     },
+     {
+      "version": "4.61.2",
+      "date": "2021-07-06T06:51:33.000Z",
+      "deps": 6
+     },
+     {
+      "version": "4.65.0",
+      "date": "2023-03-03T21:17:26.000Z",
+      "deps": 7
+     },
+     {
+      "version": "4.67.1",
+      "date": "2024-11-24T20:12:19.000Z",
+      "deps": 10
+     },
+     {
+      "version": "4.70.1",
+      "date": "2026-09-11T07:25:14.000Z",
+      "deps": 8
+     }
+    ]
+   },
+   "pytest-asyncio": {
+    "series": [
+     {
+      "version": "0.1.0",
+      "date": "2015-04-11T13:41:21.000Z",
+      "deps": 2
+     },
+     {
+      "version": "0.3.0",
+      "date": "2015-12-19T14:41:42.000Z",
+      "deps": 2
+     },
+     {
+      "version": "0.9.0",
+      "date": "2018-07-28T14:34:31.000Z",
+      "deps": 4
+     },
+     {
+      "version": "0.14.0",
+      "date": "2020-06-23T22:10:28.000Z",
+      "deps": 5
+     },
+     {
+      "version": "0.17.0a6",
+      "date": "2022-01-13T10:47:22.000Z",
+      "deps": 4
+     },
+     {
+      "version": "0.18.1",
+      "date": "2022-02-10T13:01:44.000Z",
+      "deps": 6
+     },
+     {
+      "version": "0.20.2",
+      "date": "2022-11-11T15:58:18.000Z",
+      "deps": 7
+     },
+     {
+      "version": "0.23.0b0",
+      "date": "2023-11-27T06:49:36.000Z",
+      "deps": 7
+     },
+     {
+      "version": "0.23.3",
+      "date": "2024-01-01T14:03:56.000Z",
+      "deps": 5
+     },
+     {
+      "version": "0.23.5",
+      "date": "2024-02-09T16:48:18.000Z",
+      "deps": 5
+     },
+     {
+      "version": "0.23.8",
+      "date": "2024-07-17T17:39:32.000Z",
+      "deps": 5
+     },
+     {
+      "version": "0.25.2",
+      "date": "2025-01-08T06:20:27.000Z",
+      "deps": 5
+     },
+     {
+      "version": "1.1.0a1",
+      "date": "2025-06-30T04:59:51.000Z",
+      "deps": 7
+     },
+     {
+      "version": "1.4.0a1",
+      "date": "2026-04-15T14:30:12.000Z",
+      "deps": 8
+     },
+     {
+      "version": "2.0.0a1",
+      "date": "2026-11-13T16:56:18.000Z",
+      "deps": 1
+     }
+    ]
+   },
+   "pillow": {
+    "series": [
+     {
+      "version": "1.0.0",
+      "date": "2010-07-31T06:23:55.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.7.0",
+      "date": "2011-05-28T04:44:56.000Z",
+      "deps": 0
+     },
+     {
+      "version": "1.7.7",
+      "date": "2012-04-05T03:55:41.000Z",
+      "deps": 0
+     },
+     {
+      "version": "2.3.1",
+      "date": "2014-03-15T12:31:13.000Z",
+      "deps": 0
+     },
+     {
+      "version": "2.6.0",
+      "date": "2014-10-01T17:58:12.000Z",
+      "deps": 0
+     },
+     {
+      "version": "3.0.0",
+      "date": "2015-10-01T21:03:08.000Z",
+      "deps": 0
+     },
+     {
+      "version": "3.3.2",
+      "date": "2016-10-03T15:07:42.000Z",
+      "deps": 0
+     },
+     {
+      "version": "4.2.0",
+      "date": "2017-07-01T16:04:35.000Z",
+      "deps": 0
+     },
+     {
+      "version": "5.4.0",
+      "date": "2019-01-01T18:17:22.000Z",
+      "deps": 0
+     },
+     {
+      "version": "7.0.0",
+      "date": "2020-01-02T09:45:28.000Z",
+      "deps": 0
+     },
+     {
+      "version": "8.1.1",
+      "date": "2021-03-02T00:44:01.000Z",
+      "deps": 0
+     },
+     {
+      "version": "9.0.0",
+      "date": "2022-01-02T22:14:14.000Z",
+      "deps": 0
+     },
+     {
+      "version": "10.0.0",
+      "date": "2023-07-01T14:57:37.000Z",
+      "deps": 17
+     },
+     {
+      "version": "11.1.0",
+      "date": "2025-01-02T08:12:15.000Z",
+      "deps": 21
+     },
+     {
+      "version": "13.0.0",
+      "date": "2026-10-16T22:16:39.000Z",
+      "deps": 26
+     }
+    ]
+   }
+  }
+ }
+}

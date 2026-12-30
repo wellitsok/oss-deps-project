@@ -1,0 +1,573 @@
+{
+ "requests": {
+  "root": "requests-2.34.2",
+  "files": 19,
+  "total_loc": 5178,
+  "total_classes": 52,
+  "total_functions": 267,
+  "avg_loc_per_file": 272.5,
+  "internal_import_edges": 76,
+  "circular_dependencies": [
+   "requests.exceptions -> requests.models -> requests.exceptions",
+   "requests.adapters -> requests.exceptions -> requests.models -> requests.adapters",
+   "requests.models -> requests.hooks -> requests.models",
+   "requests.models -> requests.cookies -> requests.models",
+   "requests.models -> requests.cookies -> requests._types -> requests.models",
+   "requests.cookies -> requests._types -> requests.cookies",
+   "requests.models -> requests.cookies -> requests._types -> requests.auth -> requests.models",
+   "requests.cookies -> requests._types -> requests.auth -> requests.cookies",
+   "requests.exceptions -> requests.models -> requests.cookies -> requests._types -> requests.auth -> requests.utils -> requests.exceptions",
+   "requests.models -> requests.cookies -> requests._types -> requests.auth -> requests.utils -> requests.models"
+  ],
+  "parse_errors": [],
+  "top_complexity_functions": [
+   {
+    "module": "requests.auth",
+    "func": "build_digest_header",
+    "complexity": 23,
+    "args": 3,
+    "loc": 110
+   },
+   {
+    "module": "requests.models",
+    "func": "_encode_files",
+    "complexity": 21,
+    "args": 2,
+    "loc": 69
+   },
+   {
+    "module": "requests.utils",
+    "func": "should_bypass_proxies",
+    "complexity": 21,
+    "args": 2,
+    "loc": 61
+   },
+   {
+    "module": "requests.adapters",
+    "func": "send",
+    "complexity": 20,
+    "args": 7,
+    "loc": 115
+   },
+   {
+    "module": "requests.models",
+    "func": "prepare_body",
+    "complexity": 19,
+    "args": 4,
+    "loc": 77
+   },
+   {
+    "module": "requests.models",
+    "func": "prepare_url",
+    "complexity": 18,
+    "args": 3,
+    "loc": 81
+   },
+   {
+    "module": "requests.utils",
+    "func": "super_len",
+    "complexity": 16,
+    "args": 1,
+    "loc": 69
+   },
+   {
+    "module": "requests.utils",
+    "func": "get_netrc_auth",
+    "complexity": 16,
+    "args": 2,
+    "loc": 50
+   },
+   {
+    "module": "requests.sessions",
+    "func": "resolve_redirects",
+    "complexity": 15,
+    "args": 9,
+    "loc": 122
+   },
+   {
+    "module": "requests.adapters",
+    "func": "cert_verify",
+    "complexity": 14,
+    "args": 5,
+    "loc": 57
+   },
+   {
+    "module": "requests.models",
+    "func": "iter_content",
+    "complexity": 14,
+    "args": 3,
+    "loc": 62
+   },
+   {
+    "module": "requests.sessions",
+    "func": "send",
+    "complexity": 12,
+    "args": 2,
+    "loc": 78
+   },
+   {
+    "module": "requests.models",
+    "func": "_encode_params",
+    "complexity": 11,
+    "args": 1,
+    "loc": 30
+   },
+   {
+    "module": "requests.utils",
+    "func": "guess_json_utf",
+    "complexity": 11,
+    "args": 1,
+    "loc": 30
+   },
+   {
+    "module": "requests.sessions",
+    "func": "should_strip_auth",
+    "complexity": 10,
+    "args": 3,
+    "loc": 31
+   }
+  ],
+  "files_top_loc": [
+   {
+    "module": "requests.models",
+    "loc": 984,
+    "classes": 5,
+    "functions": 52
+   },
+   {
+    "module": "requests.utils",
+    "loc": 915,
+    "classes": 0,
+    "functions": 47
+   },
+   {
+    "module": "requests.sessions",
+    "loc": 758,
+    "classes": 2,
+    "functions": 29
+   },
+   {
+    "module": "requests.adapters",
+    "loc": 634,
+    "classes": 2,
+    "functions": 20
+   },
+   {
+    "module": "requests.cookies",
+    "loc": 503,
+    "classes": 4,
+    "functions": 52
+   },
+   {
+    "module": "requests.auth",
+    "loc": 283,
+    "classes": 4,
+    "functions": 24
+   },
+   {
+    "module": "requests",
+    "loc": 184,
+    "classes": 0,
+    "functions": 2
+   },
+   {
+    "module": "requests._types",
+    "loc": 145,
+    "classes": 8,
+    "functions": 3
+   },
+   {
+    "module": "requests.api",
+    "loc": 139,
+    "classes": 0,
+    "functions": 8
+   },
+   {
+    "module": "requests.status_codes",
+    "loc": 116,
+    "classes": 0,
+    "functions": 2
+   }
+  ]
+ },
+ "click": {
+  "root": "click-8.5.1",
+  "files": 17,
+  "total_loc": 10309,
+  "total_classes": 88,
+  "total_functions": 583,
+  "avg_loc_per_file": 606.4,
+  "internal_import_edges": 134,
+  "circular_dependencies": [
+   "click.core -> click.parser -> click.exceptions -> click.globals -> click.core",
+   "click.core -> click.parser -> click.exceptions -> click.core",
+   "click._compat -> click._winconsole -> click._compat",
+   "click.exceptions -> click.utils -> click.exceptions",
+   "click.core -> click.parser -> click.core",
+   "click.core -> click.parser -> click.shell_completion -> click.core",
+   "click.core -> click.termui -> click.types -> click.core",
+   "click.core -> click.decorators -> click.core"
+  ],
+  "parse_errors": [],
+  "top_complexity_functions": [
+   {
+    "module": "click.core",
+    "func": "get_help_extra",
+    "complexity": 35,
+    "args": 2,
+    "loc": 82
+   },
+   {
+    "module": "click._textwrap",
+    "func": "_wrap_chunks",
+    "complexity": 30,
+    "args": 2,
+    "loc": 97
+   },
+   {
+    "module": "click.core",
+    "func": "__init__",
+    "complexity": 28,
+    "args": 17,
+    "loc": 174
+   },
+   {
+    "module": "click.termui",
+    "func": "style",
+    "complexity": 21,
+    "args": 12,
+    "loc": 125
+   },
+   {
+    "module": "click._compat",
+    "func": "open_stream",
+    "complexity": 21,
+    "args": 5,
+    "loc": 79
+   },
+   {
+    "module": "click.core",
+    "func": "main",
+    "complexity": 20,
+    "args": 6,
+    "loc": 135
+   },
+   {
+    "module": "click.testing",
+    "func": "invoke",
+    "complexity": 20,
+    "args": 7,
+    "loc": 144
+   },
+   {
+    "module": "click._termui_impl",
+    "func": "open_url",
+    "complexity": 20,
+    "args": 3,
+    "loc": 68
+   },
+   {
+    "module": "click.decorators",
+    "func": "version_option",
+    "complexity": 19,
+    "args": 1,
+    "loc": 136
+   },
+   {
+    "module": "click.termui",
+    "func": "prompt",
+    "complexity": 19,
+    "args": 10,
+    "loc": 119
+   },
+   {
+    "module": "click.core",
+    "func": "handle_parse_result",
+    "complexity": 18,
+    "args": 4,
+    "loc": 87
+   },
+   {
+    "module": "click.core",
+    "func": "consume_value",
+    "complexity": 18,
+    "args": 3,
+    "loc": 55
+   },
+   {
+    "module": "click.types",
+    "func": "convert",
+    "complexity": 18,
+    "args": 4,
+    "loc": 73
+   },
+   {
+    "module": "click.core",
+    "func": "get_params",
+    "complexity": 17,
+    "args": 2,
+    "loc": 55
+   },
+   {
+    "module": "click.testing",
+    "func": "isolation",
+    "complexity": 17,
+    "args": 4,
+    "loc": 196
+   }
+  ],
+  "files_top_loc": [
+   {
+    "module": "click.core",
+    "loc": 3148,
+    "classes": 11,
+    "functions": 154
+   },
+   {
+    "module": "click.types",
+    "loc": 1146,
+    "classes": 30,
+    "functions": 73
+   },
+   {
+    "module": "click.termui",
+    "loc": 842,
+    "classes": 0,
+    "functions": 28
+   },
+   {
+    "module": "click._termui_impl",
+    "loc": 805,
+    "classes": 3,
+    "functions": 45
+   },
+   {
+    "module": "click.testing",
+    "loc": 654,
+    "classes": 7,
+    "functions": 39
+   },
+   {
+    "module": "click.shell_completion",
+    "loc": 637,
+    "classes": 7,
+    "functions": 33
+   },
+   {
+    "module": "click.utils",
+    "loc": 534,
+    "classes": 3,
+    "functions": 32
+   },
+   {
+    "module": "click.decorators",
+    "loc": 482,
+    "classes": 0,
+    "functions": 35
+   },
+   {
+    "module": "click._compat",
+    "loc": 472,
+    "classes": 3,
+    "functions": 47
+   },
+   {
+    "module": "click.parser",
+    "loc": 447,
+    "classes": 4,
+    "functions": 21
+   }
+  ]
+ },
+ "rich": {
+  "root": "rich-15.0.0",
+  "files": 100,
+  "total_loc": 35180,
+  "total_classes": 181,
+  "total_functions": 912,
+  "avg_loc_per_file": 351.8,
+  "internal_import_edges": 461,
+  "circular_dependencies": [
+   "rich.cells -> rich._unicode_data -> rich.cells",
+   "rich.jupyter -> rich.segment -> rich.repr -> rich.console -> rich.emoji -> rich.jupyter",
+   "rich.jupyter -> rich.segment -> rich.repr -> rich.console -> rich.emoji -> rich.columns -> rich.jupyter",
+   "rich.jupyter -> rich.segment -> rich.repr -> rich.console -> rich.emoji -> rich.columns -> rich.table -> rich.jupyter",
+   "rich.console -> rich.emoji -> rich.columns -> rich.table -> rich.console",
+   "rich.console -> rich.emoji -> rich.columns -> rich.table -> rich.measure -> rich.protocol -> rich.console",
+   "rich.jupyter -> rich.segment -> rich.repr -> rich.console -> rich.emoji -> rich.columns -> rich.table -> rich.measure -> rich -> rich._inspect -> rich.jupyter",
+   "rich.table -> rich.measure -> rich -> rich._inspect -> rich.table",
+   "rich.segment -> rich.repr -> rich.console -> rich.emoji -> rich.columns -> rich.table -> rich.measure -> rich -> rich._inspect -> rich.control -> rich.segment",
+   "rich.console -> rich.emoji -> rich.columns -> rich.table -> rich.measure -> rich -> rich._inspect -> rich.control -> rich.console"
+  ],
+  "parse_errors": [],
+  "top_complexity_functions": [
+   {
+    "module": "rich.pretty",
+    "func": "traverse",
+    "complexity": 62,
+    "args": 4,
+    "loc": 296
+   },
+   {
+    "module": "rich.pretty",
+    "func": "_traverse",
+    "complexity": 58,
+    "args": 3,
+    "loc": 252
+   },
+   {
+    "module": "rich.table",
+    "func": "_render",
+    "complexity": 53,
+    "args": 4,
+    "loc": 181
+   },
+   {
+    "module": "rich.style",
+    "func": "__init__",
+    "complexity": 50,
+    "args": 1,
+    "loc": 75
+   },
+   {
+    "module": "rich.traceback",
+    "func": "extract",
+    "complexity": 42,
+    "args": 4,
+    "loc": 192
+   },
+   {
+    "module": "rich.markdown",
+    "func": "__rich_console__",
+    "complexity": 36,
+    "args": 3,
+    "loc": 126
+   },
+   {
+    "module": "rich.style",
+    "func": "__str__",
+    "complexity": 35,
+    "args": 1,
+    "loc": 45
+   },
+   {
+    "module": "rich.console",
+    "func": "export_svg",
+    "complexity": 34,
+    "args": 1,
+    "loc": 253
+   },
+   {
+    "module": "rich.console",
+    "func": "__init__",
+    "complexity": 32,
+    "args": 1,
+    "loc": 133
+   },
+   {
+    "module": "rich.columns",
+    "func": "__rich_console__",
+    "complexity": 29,
+    "args": 3,
+    "loc": 110
+   },
+   {
+    "module": "rich.table",
+    "func": "_calculate_column_widths",
+    "complexity": 29,
+    "args": 3,
+    "loc": 64
+   },
+   {
+    "module": "rich._inspect",
+    "func": "_render",
+    "complexity": 29,
+    "args": 1,
+    "loc": 92
+   },
+   {
+    "module": "rich.tree",
+    "func": "__rich_console__",
+    "complexity": 27,
+    "args": 3,
+    "loc": 89
+   },
+   {
+    "module": "rich.align",
+    "func": "__rich_console__",
+    "complexity": 26,
+    "args": 3,
+    "loc": 91
+   },
+   {
+    "module": "rich.syntax",
+    "func": "_get_syntax",
+    "complexity": 26,
+    "args": 3,
+    "loc": 137
+   }
+  ],
+  "files_top_loc": [
+   {
+    "module": "rich._emoji_codes",
+    "loc": 3610,
+    "classes": 0,
+    "functions": 0
+   },
+   {
+    "module": "rich.console",
+    "loc": 2312,
+    "classes": 16,
+    "functions": 116
+   },
+   {
+    "module": "rich.progress",
+    "loc": 1457,
+    "classes": 19,
+    "functions": 96
+   },
+   {
+    "module": "rich.text",
+    "loc": 1171,
+    "classes": 2,
+    "functions": 65
+   },
+   {
+    "module": "rich.pretty",
+    "loc": 897,
+    "classes": 7,
+    "functions": 34
+   },
+   {
+    "module": "rich.table",
+    "loc": 891,
+    "classes": 4,
+    "functions": 28
+   },
+   {
+    "module": "rich.syntax",
+    "loc": 876,
+    "classes": 6,
+    "functions": 31
+   },
+   {
+    "module": "rich.traceback",
+    "loc": 829,
+    "classes": 6,
+    "functions": 20
+   },
+   {
+    "module": "rich.style",
+    "loc": 695,
+    "classes": 3,
+    "functions": 41
+   },
+   {
+    "module": "rich._unicode_data.unicode17-0-0",
+    "loc": 689,
+    "classes": 0,
+    "functions": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "root": "rich-15.0.0",
+ "files": 100,
+ "total_loc": 35180,
+ "total_classes": 181,
+ "total_functions": 912,
+ "avg_loc_per_file": 351.8,
+ "internal_import_edges": 461,
+ "circular_dependencies": [
+  "rich.cells -> rich._unicode_data -> rich.cells",
+  "rich.jupyter -> rich.segment -> rich.repr -> rich.console -> rich.emoji -> rich.jupyter",
+  "rich.jupyter -> rich.segment -> rich.repr -> rich.console -> rich.emoji -> rich.columns -> rich.jupyter",
+  "rich.jupyter -> rich.segment -> rich.repr -> rich.console -> rich.emoji -> rich.columns -> rich.table -> rich.jupyter",
+  "rich.console -> rich.emoji -> rich.columns -> rich.table -> rich.console",
+  "rich.console -> rich.emoji -> rich.columns -> rich.table -> rich.measure -> rich.protocol -> rich.console",
+  "rich.jupyter -> rich.segment -> rich.repr -> rich.console -> rich.emoji -> rich.columns -> rich.table -> rich.measure -> rich -> rich._inspect -> rich.jupyter",
+  "rich.table -> rich.measure -> rich -> rich._inspect -> rich.table",
+  "rich.segment -> rich.repr -> rich.console -> rich.emoji -> rich.columns -> rich.table -> rich.measure -> rich -> rich._inspect -> rich.control -> rich.segment",
+  "rich.console -> rich.emoji -> rich.columns -> rich.table -> rich.measure -> rich -> rich._inspect -> rich.control -> rich.console"
+ ],
+ "parse_errors": [],
+ "top_complexity_functions": [
+  {
+   "module": "rich.pretty",
+   "func": "traverse",
+   "complexity": 62,
+   "args": 4,
+   "loc": 296
+  },
+  {
+   "module": "rich.pretty",
+   "func": "_traverse",
+   "complexity": 58,
+   "args": 3,
+   "loc": 252
+  },
+  {
+   "module": "rich.table",
+   "func": "_render",
+   "complexity": 53,
+   "args": 4,
+   "loc": 181
+  },
+  {
+   "module": "rich.style",
+   "func": "__init__",
+   "complexity": 50,
+   "args": 1,
+   "loc": 75
+  },
+  {
+   "module": "rich.traceback",
+   "func": "extract",
+   "complexity": 42,
+   "args": 4,
+   "loc": 192
+  },
+  {
+   "module": "rich.markdown",
+   "func": "__rich_console__",
+   "complexity": 36,
+   "args": 3,
+   "loc": 126
+  },
+  {
+   "module": "rich.style",
+   "func": "__str__",
+   "complexity": 35,
+   "args": 1,
+   "loc": 45
+  },
+  {
+   "module": "rich.console",
+   "func": "export_svg",
+   "complexity": 34,
+   "args": 1,
+   "loc": 253
+  },
+  {
+   "module": "rich.console",
+   "func": "__init__",
+   "complexity": 32,
+   "args": 1,
+   "loc": 133
+  },
+  {
+   "module": "rich.columns",
+   "func": "__rich_console__",
+   "complexity": 29,
+   "args": 3,
+   "loc": 110
+  },
+  {
+   "module": "rich.table",
+   "func": "_calculate_column_widths",
+   "complexity": 29,
+   "args": 3,
+   "loc": 64
+  },
+  {
+   "module": "rich._inspect",
+   "func": "_render",
+   "complexity": 29,
+   "args": 1,
+   "loc": 92
+  },
+  {
+   "module": "rich.tree",
+   "func": "__rich_console__",
+   "complexity": 27,
+   "args": 3,
+   "loc": 89
+  },
+  {
+   "module": "rich.align",
+   "func": "__rich_console__",
+   "complexity": 26,
+   "args": 3,
+   "loc": 91
+  },
+  {
+   "module": "rich.syntax",
+   "func": "_get_syntax",
+   "complexity": 26,
+   "args": 3,
+   "loc": 137
+  }
+ ],
+ "files_top_loc": [
+  {
+   "module": "rich._emoji_codes",
+   "loc": 3610,
+   "classes": 0,
+   "functions": 0
+  },
+  {
+   "module": "rich.console",
+   "loc": 2312,
+   "classes": 16,
+   "functions": 116
+  },
+  {
+   "module": "rich.progress",
+   "loc": 1457,
+   "classes": 19,
+   "functions": 96
+  },
+  {
+   "module": "rich.text",
+   "loc": 1171,
+   "classes": 2,
+   "functions": 65
+  },
+  {
+   "module": "rich.pretty",
+   "loc": 897,
+   "classes": 7,
+   "functions": 34
+  },
+  {
+   "module": "rich.table",
+   "loc": 891,
+   "classes": 4,
+   "functions": 28
+  },
+  {
+   "module": "rich.syntax",
+   "loc": 876,
+   "classes": 6,
+   "functions": 31
+  },
+  {
+   "module": "rich.traceback",
+   "loc": 829,
+   "classes": 6,
+   "functions": 20
+  },
+  {
+   "module": "rich.style",
+   "loc": 695,
+   "classes": 3,
+   "functions": 41
+  },
+  {
+   "module": "rich._unicode_data.unicode17-0-0",
+   "loc": 689,
+   "classes": 0,
+   "functions": 0
+  }
+ ]
+}
