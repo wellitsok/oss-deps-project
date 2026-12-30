@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开源软件包依赖关系分析</title>
+<script src="/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #f6f7fa; --card: #ffffff; --fg: #1f2430; --muted: #6b7280;
+    --accent: #2563eb; --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+         background: var(--bg); color: var(--fg); }
+  header { background: var(--card); border-bottom: 1px solid var(--border);
+           padding: 14px 28px; display: flex; align-items: center; gap: 16px; }
+  header h1 { font-size: 18px; font-weight: 600; }
+  .sys-switch { display: flex; gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .sys-switch button { border: 0; background: transparent; padding: 6px 18px; cursor: pointer;
+                       font-size: 13px; color: var(--muted); }
+  .sys-switch button.active { background: var(--accent); color: #fff; }
+  nav { display: flex; gap: 4px; padding: 10px 28px; background: var(--card);
+        border-bottom: 1px solid var(--border); }
+  nav button { border: 0; background: transparent; padding: 8px 14px; border-radius: 6px;
+               cursor: pointer; font-size: 14px; color: var(--muted); }
+  nav button.active { background: var(--bg); color: var(--accent); font-weight: 600; }
+  main { max-width: 1200px; margin: 0 auto; padding: 20px 28px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 14px; margin-bottom: 18px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .card .num { font-size: 26px; font-weight: 700; color: var(--accent); }
+  .card .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .chart-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+                padding: 16px; margin-bottom: 18px; }
+  .chart-card h3 { font-size: 15px; margin-bottom: 2px; }
+  .chart-card p { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .chart { width: 100%; height: 380px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 500; }
+  .rank { color: var(--muted); width: 40px; }
+  .note { font-size: 12px; color: var(--muted); padding: 8px 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>开源软件包依赖关系分析</h1>
+  <div class="sys-switch">
+    <button id="tab-NPM" class="active" onclick="switchSys('NPM')">npm</button>
+    <button id="tab-PYPI" onclick="switchSys('PYPI')">PyPI</button>
+  </div>
+  <span class="note" id="meta"></span>
+</header>
+<nav>
+  <button class="active" data-page="rq1" onclick="show('rq1', this)">RQ1 度分布</button>
+  <button data-page="rq2" onclick="show('rq2', this)">RQ2 核心包识别</button>
+  <button data-page="rq3" onclick="show('rq3', this)">RQ3 演化</button>
+  <button data-page="rq4" onclick="show('rq4', this)">RQ4 风险</button>
+  <button data-page="rq5" onclick="show('rq5', this)">RQ5 模糊测试</button>
+</nav>
+<main id="main"></main>
+
+<script>
+const DATA = {};
+let SYS = 'NPM';
+
+async function switchSys(s) {
+  SYS = s;
+  document.getElementById('tab-NPM').classList.toggle('active', s === 'NPM');
+  document.getElementById('tab-PYPI').classList.toggle('active', s === 'PYPI');
+  if (!DATA[s]) DATA[s] = await (await fetch(`/results/analysis.${s}.json`)).json();
+  render();
+}
+
+function show(page, btn) {
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render(page);
+}
+
+function chart(el, opt) {
+  const c = echarts.init(el);
+  c.setOption(opt);
+  window.addEventListener('resize', () => c.resize());
+}
+
+function render(page) {
+  const d = DATA[SYS]; if (!d) return;
+  const main = document.getElementById('main');
+  document.getElementById('meta').textContent =
+    `样本 ${d.nodes.toLocaleString()} 个包 · ${d.edges.toLocaleString()} 条依赖边`;
+  page = page || document.querySelector('nav button.active').dataset.page;
+  if (page === 'rq1') {
+    main.innerHTML = `
+      <div class="cards">
+        <div class="card"><div class="num">${d.nodes.toLocaleString()}</div><div class="lbl">包数量</div></div>
+        <div class="card"><div class="num">${d.edges.toLocaleString()}</div><div class="lbl">依赖边</div></div>
+        <div class="card"><div class="num">${d.rq1.maxIn.name}</div><div class="lbl">被依赖最多 (${d.rq1.maxIn.d})</div></div>
+        <div class="card"><div class="num">${d.rq1.maxOut.name}</div><div class="lbl">依赖最多 (${d.rq1.maxOut.d})</div></div>
+      </div>
+      <div class="chart-card"><h3>入度分布（被依赖次数）</h3>
+        <p>双对数坐标 · 幂律拟合 α≈${d.rq1.fit.in_x10 ? d.rq1.fit.in_x10.alpha : '?'} (x≥10)</p>
+        <div id="c-in" class="chart"></div></div>
+      <div class="chart-card"><h3>出度分布（直接依赖数）</h3>
+        <p>双对数坐标</p>
+        <div id="c-out" class="chart"></div></div>`;
+    const distOpt = (dist) => ({
+      tooltip: { trigger: 'axis' },
+      xAxis: { type: 'log', name: '度 d', logBase: 10 },
+      yAxis: { type: 'log', name: '包数量', logBase: 10 },
+      series: [{ type: 'scatter', data: dist.map(p => [p.d, p.count]), symbolSize: 7 }],
+      grid: { left: 60, right: 30, top: 30, bottom: 50 },
+    });
+    chart(document.getElementById('c-in'), distOpt(d.rq1.inDist));
+    chart(document.getElementById('c-out'), distOpt(d.rq1.outDist));
+  }
+  if (page === 'rq2') {
+    main.innerHTML = `
+      <div class="chart-card"><h3>入度 Top 50 —— 被依赖最多的包</h3>
+        <p>生态的"承重墙"：被最多包直接依赖</p>
+        <div id="c-in-top" class="chart"></div></div>
+      <div class="chart-card"><h3>PageRank Top 50</h3>
+        <p>全局重要性（含传递影响）</p>
+        <div id="c-pr" class="chart"></div></div>
+      <div class="chart-card"><h3>K-core Top 50</h3>
+        <p>最大 k 值 = ${d.rq2_kcore_max}：处于网络最内核的包</p>
+        <div id="c-kc" class="chart"></div></div>
+      <div class="chart-card"><h3>三种指标的一致性</h3>
+        <p>同一包在三个榜单中的排名对比（取前 25 名并集）</p>
+        <div id="c-agree" class="chart"></div></div>`;
+    const barOpt = (list, fmt) => ({
+      tooltip: {},
+      xAxis: { type: 'value' },
+      yAxis: { type: 'category', data: list.map(x => x.name).reverse(),
+               axisLabel: { fontSize: 11 } },
+      series: [{ type: 'bar', data: list.map(x => fmt(x)).reverse() }],
+      grid: { left: 150, right: 40, top: 20, bottom: 40 },
+    });
+    chart(document.getElementById('c-in-top'),
+      barOpt(d.rq2_indegree_top50, x => x.indegree));
+    chart(document.getElementById('c-pr'),
+      barOpt(d.rq2_pagerank_top50, x => +x.score.toExponential(2)));
+    chart(document.getElementById('c-kc'),
+      barOpt(d.rq2_kcore_top50.slice(0, 50), x => x.core));
+    // 一致性: 三个榜单前25名并集的排名矩阵
+    const sets = {
+      '入度': Object.fromEntries(d.rq2_indegree_top50.map((x, i) => [x.name, i + 1])),
+      'PageRank': Object.fromEntries(d.rq2_pagerank_top50.map((x, i) => [x.name, i + 1])),
+      'K-core': Object.fromEntries(d.rq2_kcore_top50.map((x, i) => [x.name, i + 1])),
+    };
+    const union = [...new Set([].concat(
+      d.rq2_indegree_top50.slice(0, 25).map(x => x.name),
+      d.rq2_pagerank_top50.slice(0, 25).map(x => x.name),
+      d.rq2_kcore_top50.slice(0, 25).map(x => x.name)))];
+    chart(document.getElementById('c-agree'), {
+      tooltip: { trigger: 'axis' },
+      legend: { data: Object.keys(sets), top: 0 },
+      xAxis: { type: 'category', data: union, axisLabel: { rotate: 60, fontSize: 10 } },
+      yAxis: { type: 'value', name: '排名(小=重要)', inverse: true },
+      series: Object.entries(sets).map(([k, m]) => ({
+        name: k, type: 'line', symbolSize: 6,
+        data: union.map(n => m[n] === undefined ? null : m[n]),
+      })),
+      grid: { left: 50, right: 30, top: 40, bottom: 90 },
+    });
+  }
+  if (page === 'rq3') {
+    main.innerHTML = `
+      <div class="chart-card"><h3>新增包数量随年份变化</h3>
+        <p>以包首个版本的发布年份计（样本内）</p>
+        <div id="c-grow" class="chart"></div></div>
+      <div class="chart-card"><h3>核心包依赖数量的版本间演化</h3>
+        <p>入度 Top 包各版本的直接依赖数变化（前 8 个包）</p>
+        <div id="c-deps-ev" class="chart"></div></div>`;
+    chart(document.getElementById('c-grow'), {
+      tooltip: { trigger: 'axis' },
+      xAxis: { type: 'category', data: d.rq3.byYear.map(x => x.year) },
+      yAxis: { type: 'value', name: '新增包' },
+      series: [{ type: 'line', smooth: true, areaStyle: {},
+                 data: d.rq3.byYear.map(x => x.newPkgs) }],
+      grid: { left: 60, right: 30, top: 30, bottom: 40 },
+    });
+    const hist = d.rq3.historical || {};
+    const hEntries = Object.entries(hist).filter(([, v]) => v.series.length > 2).slice(0, 8);
+    const hPkgs = hEntries.map(([n]) => n);
+    const allDates = [...new Set(hEntries.flatMap(([, v]) => v.series.map(p => p.date.slice(0, 7))))].sort();
+    chart(document.getElementById('c-deps-ev'), {
+      tooltip: { trigger: 'axis', order: 'valueDesc' },
+      legend: { type: 'scroll', top: 0, data: hPkgs },
+      xAxis: { type: 'category', data: allDates, axisLabel: { fontSize: 10, rotate: 40 } },
+      yAxis: { type: 'value', name: '依赖数(含开发/可选)' },
+      series: hEntries.map(([n, v]) => {
+        const m = Object.fromEntries(v.series.map(p => [p.date.slice(0, 7), p.deps]));
+        let last = null;
+        return {
+          name: n, type: 'line', smooth: true, symbolSize: 3,
+          data: allDates.map(dt => { const val = m[dt] === undefined ? null : m[dt]; if (val !== null) last = val; return val === null ? last : val; }),
+        };
+      }),
+      grid: { left: 60, right: 30, top: 40, bottom: 70 },
+    });
+  }
+  if (page === 'rq4') {
+    main.innerHTML = `
+      <div class="chart-card"><h3>核心包的下游影响面</h3>
+        <p>若该包出现漏洞/故障，样本内受传递依赖影响的包数量（越高越"卡脖子"）</p>
+        <div id="c-risk" class="chart"></div></div>
+      <div class="chart-card"><h3>风险排名表</h3>
+        <table><thead><tr><th class="rank">#</th><th>包</th><th>直接被依赖</th><th>传递影响面</th></tr></thead>
+        <tbody>${d.rq4.map((r, i) =>
+          `<tr><td class="rank">${i + 1}</td><td>${r.name}</td><td>${r.indegree}</td><td>${r.transitive_dependents.toLocaleString()}</td></tr>`).join('')}
+        </tbody></table></div>`;
+    chart(document.getElementById('c-risk'), {
+      tooltip: {},
+      xAxis: { type: 'value', name: '传递影响面' },
+      yAxis: { type: 'category', data: d.rq4.map(x => x.name).reverse(), axisLabel: { fontSize: 11 } },
+      series: [
+        { name: '传递影响面', type: 'bar', data: d.rq4.map(x => x.transitive_dependents).reverse() },
+        { name: '直接被依赖', type: 'bar', data: d.rq4.map(x => x.indegree).reverse() },
+      ],
+      grid: { left: 150, right: 40, top: 20, bottom: 40 },
+    });
+  }
+  if (page === 'rq5') {
+    main.innerHTML = `
+      <div class="note" style="margin-bottom:10px">Jazzer.js (libFuzzer) · 每目标 180 秒 · 检测项：原型污染 / 未捕获异常 / 校验崩溃</div>
+      <div class="chart-card"><h3>模糊测试结果总览</h3>
+        <p>最新版本 vs 历史漏洞版本对照（minimist@1.2.0 为 CVE-2020-7598/2021-44906 受影响版本）</p>
+        <div id="c-fuzz" class="chart"></div></div>
+      <div class="chart-card"><h3>详细结果</h3>
+        <div id="fuzz-table">加载中…</div></div>`;
+    fetch('/results/fuzz.json').then(r => r.json()).then(fz => {
+      const names = fz.targets.map(t => t.target);
+      const okColor = '#10b981', badColor = '#ef4444';
+      document.getElementById('c-fuzz').style.height = '300px';
+      chart(document.getElementById('c-fuzz'), {
+        tooltip: {},
+        legend: { data: ['执行次数', '是否发现缺陷'] },
+        xAxis: { type: 'category', data: names, axisLabel: { fontSize: 11 } },
+        yAxis: [{ type: 'value', name: '执行次数' }, { type: 'value', name: '0=安全 1=发现', max: 1 }],
+        series: [
+          { name: '执行次数', type: 'bar', data: fz.targets.map(t => t.execs) },
+          { name: '是否发现缺陷', type: 'scatter', yAxisIndex: 1, symbolSize: 22,
+            itemStyle: { color: p => p.data[1] ? badColor : okColor },
+            data: fz.targets.map(t => [t.target, t.finding ? 1 : 0]) },
+        ],
+        grid: { left: 90, right: 70, top: 40, bottom: 40 },
+      });
+      document.getElementById('fuzz-table').innerHTML =
+        `<table><thead><tr><th>目标</th><th>退出码</th><th>执行次数</th><th>发现缺陷</th></tr></thead><tbody>` +
+        fz.targets.map(t => `<tr><td>${t.target}</td><td>${t.exit_code}</td><td>${t.execs.toLocaleString()}</td><td>${t.finding ? '⚠️ 是' : '✅ 否'}</td></tr>`).join('') +
+        `</tbody></table>`;
+    }).catch(() => { document.getElementById('fuzz-table').textContent = 'fuzz.json 尚未生成'; });
+  }
+}
+
+switchSys('NPM');
+</script>
+</body>
+</html>
