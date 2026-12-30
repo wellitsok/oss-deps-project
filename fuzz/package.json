@@ -1,0 +1,20 @@
+{
+  "name": "oss-deps-fuzz",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RQ5: 对核心包的模糊测试 (Jazzer.js)",
+  "scripts": {
+    "fuzz:minimist": "jazzer harnesses/minimist.fuzz.js --sync --coverage=false -runs=200000",
+    "fuzz:minimist-vuln": "jazzer harnesses/minimist-vuln.fuzz.js --sync --coverage=false -runs=200000",
+    "fuzz:js-yaml": "jazzer harnesses/js-yaml.fuzz.js --sync --coverage=false -runs=200000",
+    "fuzz:ajv": "jazzer harnesses/ajv.fuzz.js --sync --coverage=false -runs=200000"
+  },
+  "dependencies": {
+    "@jazzer.js/core": "^2.1.0",
+    "@jazzer.js/jest-runner": "^2.1.0",
+    "minimist": "^1.2.8",
+    "minimist-1.2.0": "npm:minimist@1.2.0",
+    "js-yaml": "^4.1.0",
+    "ajv": "^8.12.0"
+  }
+}
