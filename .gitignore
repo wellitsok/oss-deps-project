@@ -1,0 +1,9 @@
+node_modules/
+data/*.jsonl
+data/seeds.*.txt
+static-analysis/sources/
+results/*.log
+fuzz/crash-*
+*.pyc
+__pycache__/
+.DS_Store
