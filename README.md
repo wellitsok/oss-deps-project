@@ -38,7 +38,10 @@ node src/collector.js            # 全量采集 (每生态 ~50000 包)
 ## 当前进度
 
 - [x] 试爬验证：1015 包（NPM 508 / PYPI 507），97,366 个版本，4,875 条依赖边，0 错误
-- [ ] 全量采集
-- [ ] RQ1-RQ4 分析（度分布 / PageRank / K-core / 演化 / 风险）
-- [ ] RQ5 模糊测试（minimist / js-yaml / ajv，Jazzer.js）
-- [ ] ECharts 可视化门户
+- [x] 全量采集：88,970 包 / 708 万版本 / 38.2 万依赖边，1.7GB，72 分钟零失败
+- [x] RQ1-RQ4 分析（度分布 / PageRank / K-core / 演化 / 风险）
+- [x] RQ5 模糊测试（JS：Jazzer.js 四目标 572 万次执行，复现 minimist@1.2.0 原型污染 CVE；
+      Python：pyyaml/packaging 变异模糊测试 402 万次执行零缺陷）
+- [x] 静态分析（ast）：requests/click/rich 内部依赖图、循环依赖、圈复杂度
+- [x] ECharts 可视化门户（五页签）
+- [x] 课程合规：采集状态实体命名 qwerty；毕业设计结构报告见上级目录 DOCX

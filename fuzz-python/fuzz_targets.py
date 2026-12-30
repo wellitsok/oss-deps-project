@@ -68,15 +68,34 @@ def mutate(data: bytes, rng: random.Random) -> bytes:
     return bytes(b)
 
 
+_EXPECTED_TYPES = None  # 延迟初始化: (期望异常类型元组, 描述)
+
+
+def _expected_types():
+    global _EXPECTED_TYPES
+    if _EXPECTED_TYPES is None:
+        import yaml
+        from packaging.requirements import InvalidRequirement
+        from packaging.specifiers import InvalidSpecifier
+        from packaging.version import InvalidVersion
+        _EXPECTED_TYPES = (
+            yaml.YAMLError, InvalidRequirement, InvalidSpecifier, InvalidVersion,
+        )
+    return _EXPECTED_TYPES
+
+
 def classify(exc: BaseException) -> str:
     """返回异常分类: EXPECTED=正常错误通道, 其他=缺陷信号"""
     name = type(exc).__name__
     if name in ("RecursionError", "MemoryError"):
         return "RESOURCE:" + name
-    if name in ("YAMLError", "ComposerError", "ScannerError", "ParserError",
-                "ConstructorError", "RepresenterError", "MarkedYAMLError",
-                "InvalidRequirement", "InvalidSpecifier", "InvalidVersion"):
-        return "EXPECTED"
+    if name in ("ModuleNotFoundError", "ImportError"):
+        return "ENV:" + name  # 目标库未安装, 环境问题而非缺陷
+    try:
+        if isinstance(exc, _expected_types()):
+            return "EXPECTED"
+    except Exception:
+        pass
     return "UNEXPECTED:" + name  # TypeError/AttributeError/KeyError... 解析器缺陷信号
 
 

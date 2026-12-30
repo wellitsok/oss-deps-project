@@ -1,0 +1,15 @@
+{
+  "name": "oss-deps-project",
+  "version": "0.1.0",
+  "private": true,
+  "description": "开源软件包依赖关系挖掘与分析 (deps.dev + PostgreSQL)",
+  "type": "commonjs",
+  "scripts": {
+    "collect": "node src/collector.js",
+    "initdb": "node src/db.js init"
+  },
+  "dependencies": {
+    "pg": "^8.13.0",
+    "pg-copy-streams": "^6.0.6"
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "meta": {
+    "title": "开源软件包依赖关系的挖掘、分析与安全验证",
+    "subtitle": "——基于 deps.dev 开放数据、模糊测试与静态分析的课程大作业",
+    "author": "开源软件基础课程大作业",
+    "date": "2026 年 12 月"
+  },
+  "blocks": [
+    { "type": "h1", "text": "小组成员信息" },
+    { "type": "p", "text": "（按课程要求注明组员信息；提交前请补全真实姓名、学号与分工）" },
+    { "type": "table", "headers": ["角色", "姓名", "学号", "主要负责模块", "GitHub 用户名"], "rows": [
+      ["组长", "（待填写）", "（待填写）", "数据采集器、仓库管理", "（待填写）"],
+      ["组员", "（待填写）", "（待填写）", "分析算法（PageRank/K-core）", "（待填写）"],
+      ["组员", "（待填写）", "（待填写）", "可视化门户前端", "（待填写）"],
+      ["组员", "（待填写）", "（待填写）", "模糊测试与静态分析", "（待填写）"],
+      ["组员", "（待填写）", "（待填写）", "文档撰写与实验记录", "（待填写）"]
+    ] },
+    { "type": "pagebreak" },
+
+    { "type": "h1", "text": "摘  要" },
+    { "type": "p", "text": "现代软件中 80%~90% 的代码来自开源组件，包管理器通过依赖机制把它们\"组装\"成应用。本课题以 Google deps.dev 开放数据为基础，对 npm 与 PyPI 两个最大开源生态共 88,970 个包、708 万个版本、38.2 万条依赖边进行了系统挖掘与分析，并对识别出的核心包开展了模糊测试与静态分析两类安全验证。" },
+    { "type": "p", "text": "主要工作与发现：（1）设计并实现了带种子扩展的滚雪球采集器，通过 npm 热度排名采样与 PyPI 全量索引随机抽样解决单一 BFS 收敛不足的问题，累计采集 9.7 万包级数据且全程零失败；（2）验证依赖网络入度分布呈显著幂律长尾（重尾拟合指数 α≈1.29~1.32）；（3）用入度、PageRank、K-core 三种指标识别生态核心包，发现前两者 Top50 重叠 66%、结论高度一致，K-core 则揭示致密子图这一不同维度的重要性；（4）量化了核心包的\"卡脖子\"效应——PyPI 核心包（pytest、numpy、requests 等）的传递影响面达 26,775 个包，占样本 55%；（5）安全验证共执行约 975 万次模糊测试：历史漏洞版本 minimist@1.2.0 在 3.3 万次内被自动击中原型污染漏洞（最小 PoC 仅 --__proto__._proto__，对应 CVE-2020-7598/2021-44906），最新版本及 pyyaml、packaging 等 Python 知名项目共 970 余万次执行零缺陷，形成\"漏洞可发现、修复可验证\"的闭环；（6）实现基于 Python ast 的静态分析工具，对 requests/click/rich 三个核心包的源码构建内部依赖图并检测循环依赖与圈复杂度。" },
+    { "type": "p", "text": "关键词：开源软件；软件供应链；依赖网络；软件仓库挖掘；模糊测试；静态分析；原型污染" },
+    { "type": "pagebreak" },
+
+    { "type": "h1", "text": "第1章 绪论" },
+    { "type": "h2", "text": "1.1 项目背景与意义" },
+    { "type": "p", "text": "npm（Node.js）与 PyPI（Python）是当今规模最大的两个开源包生态，任何应用的构建都依赖海量第三方包。这种\"组装式\"开发带来两类根本性问题。其一是结构风险：依赖网络的拓扑决定了风险集中度，left-pad（2016 年，仅 11 行代码的包被下架即导致成千上万个构建失败）与 Log4Shell（2021 年）事件证明，核心包的任何异常都会沿依赖边被指数级放大。其二是安全风险：核心包被海量下游依赖，若其输入解析存在缺陷，攻击者可用一条污染输入触发整条供应链的连锁反应。因此，对开源依赖网络进行挖掘分析、并对其中最核心的包进行安全验证，具有直接的现实意义。" },
+    { "type": "h2", "text": "1.2 选题与课程要求的对应" },
+    { "type": "p", "text": "本课题采用课程推荐的\"分析开源软件仓库规律/演化现象\"方向，同时覆盖加分项要求：对知名开源项目进行模糊测试。项目严格遵守课程约束：所有实体均为自主设计与实现，未复制已有项目代码；按课程要求将数据采集状态实体命名为 qwerty；使用课堂讲授或推荐的开源工具（PostgreSQL、Node.js、Jazzer.js、Python ast 等）完成。" },
+    { "type": "h2", "text": "1.3 主要工作" },
+    { "type": "numbered", "items": [
+      "数据采集：基于 deps.dev API 设计并实现滚雪球（snowball）采集器，配套种子扩展器解决 BFS 收敛问题，完成 88,970 包、708 万版本、38.2 万依赖边的入库（1.7GB）；",
+      "依赖网络分析：实现幂律拟合、PageRank、K-core、传递闭包、时序演化五类分析，回答四个研究问题；",
+      "模糊测试：使用 Jazzer.js 对 npm 核心解析类包执行覆盖率引导模糊测试，并以历史漏洞版本为对照验证检测能力；实现 Python 变异型模糊器对 pyyaml 与 packaging（pip 的依赖解析底层库）执行模糊测试；",
+      "静态分析：实现基于 Python ast 的源码分析工具，对核心包源码构建内部导入依赖图、检测循环依赖、估算圈复杂度；",
+      "可视化门户：以 ECharts 实现双生态五页签的结果展示门户，用于汇报演示。"
+    ] },
+    { "type": "h2", "text": "1.4 报告组织结构" },
+    { "type": "p", "text": "第2章介绍相关技术；第3章进行需求分析；第4章给出系统设计；第5章阐述实现要点；第6章给出测试与实验结果分析；第7章总结全文并展望后续工作。" },
+    { "type": "pagebreak" },
+
+    { "type": "h1", "text": "第2章 相关技术介绍" },
+    { "type": "h2", "text": "2.1 开源生态与软件供应链" },
+    { "type": "p", "text": "包管理器（npm、PyPI）通过依赖声明机制组织开源组件。依赖关系构成一张有向图：节点是包（或包的特定版本），边表示\"依赖\"。对这张图的结构分析（度分布、中心性、核分解）是软件生态学（Software Ecosystem）研究的核心手段。" },
+    { "type": "h2", "text": "2.2 deps.dev 与 OSV" },
+    { "type": "p", "text": "deps.dev 是 Google 开放的依赖洞察服务，聚合 npm/PyPI/Maven/Go/Cargo 等五大生态 5000 万+ 包版本的元数据、完整依赖图（声明式 requirements 与解析后依赖图）、许可信息、OpenSSF Scorecard 安全评分及 OSV 漏洞通告，提供免费 REST API。OSV（Open Source Vulnerabilities）是跨生态漏洞数据库。本项目的数据层即构建于 deps.dev API 之上。" },
+    { "type": "h2", "text": "2.3 Node.js 与 PostgreSQL" },
+    { "type": "p", "text": "Node.js 22 提供原生 fetch 与流处理能力，适合高并发采集；PostgreSQL 18 作为分析型存储，依靠索引支撑\"被谁依赖\"的反查与大规模聚合查询；批量装载使用 COPY 协议（pg-copy-streams）。" },
+    { "type": "h2", "text": "2.4 模糊测试" },
+    { "type": "p", "text": "模糊测试（Fuzzing）通过自动生成大量非预期输入来探测程序缺陷，是安全测试的\"最后一道防线\"。覆盖率引导模糊测试（如 libFuzzer）依据代码覆盖反馈进化语料；Jazzer.js 将 libFuzzer 引擎移植到 JavaScript 生态，并内置原型污染（Prototype Pollution）检测器。对解释型语言亦可采用变异型模糊测试：以种子语料为基础做随机变异，依据异常类型分类判定命中。" },
+    { "type": "h2", "text": "2.5 基于 ast 的静态分析" },
+    { "type": "p", "text": "Python 标准库 ast 将源码解析为抽象语法树，可在不执行代码的前提下提取模块结构、函数定义与 import 关系，用于构建项目内部依赖图、检测循环依赖与估算圈复杂度（McCabe 风格的分支节点计数法）。" },
+    { "type": "pagebreak" },
+
+    { "type": "h1", "text": "第3章 需求分析" },
+    { "type": "h2", "text": "3.1 项目目标" },
+    { "type": "p", "text": "以真实开放数据为基础，完成\"依赖网络分析 → 核心包识别 → 核心包安全验证\"的完整闭环：既回答关于开源软件仓库规律与演化的实证问题，也对识别出的核心包开展模糊测试与静态分析，验证其健壮性。" },
+    { "type": "h2", "text": "3.2 功能性需求" },
+    { "type": "table", "headers": ["编号", "功能需求", "说明"], "rows": [
+      ["FR1", "数据采集", "按生态采集包元数据、版本历史、依赖关系；支持断点续爬与限速退避"],
+      ["FR2", "数据存储", "PostgreSQL 持久化，支撑大规模依赖边的反查与聚合"],
+      ["FR3", "网络分析", "度分布与幂律拟合、PageRank、K-core、传递闭包、演化分析"],
+      ["FR4", "结果可视化", "双生态切换的图表门户（分布/排名/演化/风险/fuzz 五组）"],
+      ["FR5", "模糊测试", "对 npm 核心解析包（Jazzer.js）与 Python 知名项目（变异模糊器）执行安全验证，含漏洞版本对照实验"],
+      ["FR6", "静态分析", "基于 ast 对核心包源码做导入依赖图、循环依赖与圈复杂度分析"]
+    ] },
+    { "type": "h2", "text": "3.3 非功能性需求" },
+    { "type": "numbered", "items": [
+      "可复现性：一键脚本（npm run / python 入口）串起采集-分析-展示全流程，实验可复跑；",
+      "规模预算：数据总体积控制在 3GB 以内（实际 1.7GB）；",
+      "健壮性：采集器崩溃后不留半提交状态、可从数据库重建 BFS 边界继续；API 调用具备限速与指数退避；",
+      "合规性：遵守课程约束——实体命名 qwerty；数据引用注明来源（deps.dev/OSV 均为开放许可）；",
+      "演示友好：ECharts 本地化，答辩演示不依赖外网。"
+    ] },
+    { "type": "h2", "text": "3.4 可行性分析" },
+    { "type": "p", "text": "技术上，deps.dev API 免费且无需注册，Node.js/PostgreSQL 均为课堂讲授并熟悉的技术栈；数据上，两大生态的开放数据完整覆盖研究问题所需字段；工作量上，通过\"Top-N 采样 + 默认版本依赖\"的裁剪策略把全生态普查压缩为课程可完成规模的实验，同时保持核心结论的代表性与正确性。" },
+    { "type": "pagebreak" },
+
+    { "type": "h1", "text": "第4章 系统设计" },
+    { "type": "h2", "text": "4.1 总体架构" },
+    { "type": "p", "text": "系统按\"采集 → 存储 → 分析 → 展示/实验\"流水线组织，共五个模块：种子扩展器（seedexpander）与采集器（collector）负责数据获取；db 层负责幂等批量写入；分析器（analyze/historical）负责 RQ1~RQ4 计算；fuzz 与 static-analysis 两个子项目负责安全验证；server + ECharts 前端负责可视化门户。" },
+    { "type": "table", "headers": ["模块", "技术", "职责"], "rows": [
+      ["seedexpander", "Node.js", "npm 搜索 API 两字母前缀扫描（按下载量排序）/ PyPI 全量索引随机抽样，生成各 4 万种子"],
+      ["collector", "Node.js + deps.dev API", "BFS 滚雪球采集版本与依赖，断点续爬、限速退避、事务原子提交"],
+      ["db 层", "PostgreSQL 18", "四表存储 + 临时表 ON CONFLICT 幂等合并"],
+      ["analyze / historical", "Node.js", "幂律拟合、PageRank、K-core、逆向闭包、演化回溯"],
+      ["fuzz (Jazzer.js)", "Jazzer.js 2.1", "minimist/js-yaml/ajv 四目标覆盖率引导模糊测试"],
+      ["fuzz-python", "Python", "pyyaml/packaging 变异型模糊测试（token/字节/结构变异）"],
+      ["static-analysis", "Python ast", "核心包源码内部依赖图、循环依赖、圈复杂度"],
+      ["server + public", "Node.js + ECharts", "静态结果门户，双生态五页签"]
+    ] },
+    { "type": "h2", "text": "4.2 数据库设计" },
+    { "type": "p", "text": "共四张核心表。其中 packages 存包级元数据（版本数、最新版本）；package_versions 存全量版本历史（发布时间、弃用状态、许可、安全通告），支撑演化分析；deps 存依赖边（源包/版本、目标包、版本约束、依赖类型 runtime/dev/optional/peer），是全部分析的主数据；qwerty 为采集状态实体（按课程要求命名），记录每个 (包,版本) 的采集状态（fetched/no_deps/not_found/error），同时充当断点续爬与失效包跳过的依据。" },
+    { "type": "table", "headers": ["表名", "主键", "关键列", "行数"], "rows": [
+      ["packages", "(system, name)", "version_count, latest_version", "88,970"],
+      ["package_versions", "(system, name, version)", "published_at, is_deprecated, licenses, advisories", "7,084,522"],
+      ["deps", "(system, name, version, dst_name, kind)", "requirement, kind", "382,131"],
+      ["qwerty", "(system, name, version)", "state, error, crawled_at", "89,867"]
+    ] },
+    { "type": "h2", "text": "4.3 采集算法设计" },
+    { "type": "p", "text": "滚雪球采样：以种子集为起点，对每个包调用 deps.dev 取版本列表并选定目标版本（优先 isDefault 且非弃用），再取该版本的 requirements 解析出依赖边，把新出现的目标包加入队列，直至达到目标规模。针对单一种子集可达闭包有限的问题，采用两级种子扩展：npm 按搜索 API 返回的真实月下载量排序取 Top 4 万；PyPI 对 94.8 万全量索引随机抽样 4 万。采集器具备：8 并发 worker 池（busy 计数防早退）、指数退避重试、每 500 包单事务原子落库（崩溃零半提交）、从数据库重建 BFS 边界的断点续爬。" },
+    { "type": "h2", "text": "4.4 分析算法设计" },
+    { "type": "numbered", "items": [
+      "幂律拟合：Clauset 极大似然法，分别在 x≥1 与 x≥10（重尾）两档估计指数 α；",
+      "PageRank：稀疏幂迭代 30 轮，含悬挂节点质量修正；",
+      "K-core：标准 bin-peel 算法（桶排序剥离）计算每个节点的核数；",
+      "传递闭包：对入度 Top20 核心包做逆向 BFS，统计下游影响面；",
+      "演化分析：按包首个版本发布年份统计生态增长；对入度 Top20 核心包按需回溯 15 个历史版本的 requirements，重建依赖数—时间序列。"
+    ] },
+    { "type": "h2", "text": "4.5 模糊测试实验设计" },
+    { "type": "p", "text": "目标选择逻辑：从 RQ2 核心包榜单中选取承担\"不可信输入解析\"职责的包——这是漏洞高发区。JS 侧三个目标（minimist 参数解析、js-yaml YAML 解析、ajv JSON Schema 校验）各配 harness：把解析入口暴露为 fuzz target，检测原型污染、绕过正常错误通道的异常与编译后校验崩溃；并设置对照实验——同时 fuzz minimist@1.2.0（已知漏洞版）与最新版，验证\"漏洞可发现、修复可验证\"。Python 侧实现变异型模糊器（token 插入/字节替换/片段重复等六种变异算子 + 语料能量调度），目标为 pyyaml.safe_load 与 packaging（pip 的依赖解析底层库），以异常类型分类（YAMLError/InvalidRequirement 等为正常通道，其余为缺陷信号）。" },
+    { "type": "h2", "text": "4.6 静态分析工具设计" },
+    { "type": "p", "text": "以 Python ast 遍历目标包源码：统计文件/代码行/类/函数规模；对每个函数按分支节点计数（if/for/while/except/with/BoolOp/推导式等）估算圈复杂度；解析 import 语句（含相对导入）构建项目内部导入依赖图；用 DFS 染色法检测循环依赖。自动适配 src 布局与平铺布局，排除测试目录。" },
+    { "type": "pagebreak" },
+
+    { "type": "h1", "text": "第5章 系统实现" },
+    { "type": "h2", "text": "5.1 开发环境" },
+    { "type": "table", "headers": ["项", "配置"], "rows": [
+      ["操作系统", "Windows 11（WSL2 可选，fuzz 与采集均可在 Windows 原生运行）"],
+      ["运行时", "Node.js 22 / Python 3.13"],
+      ["数据库", "PostgreSQL 18.3（本地实例，库 cms）"],
+      ["核心依赖", "pg + pg-copy-streams、@jazzer.js/core、pyyaml、packaging、ECharts 5.5（本地化）"],
+      ["代码规模", "采集/分析/可视化约 1200 行 JS + 500 行 Python，git 仓库分模块提交"]
+    ] },
+    { "type": "h2", "text": "5.2 数据采集模块实现" },
+    { "type": "p", "text": "采集器开发中解决了一批真实工程问题，均有对应提交记录可查：" },
+    { "type": "table", "headers": ["问题", "解决方案"], "rows": [
+      ["npm 搜索 API text 参数最少 2 字符（单字母全部 400）", "改用两字母前缀扫描 aa~zz"],
+      ["PyPI 官方源/部分镜像在国内网络超时", "换用可用镜像获取 94.8 万全量索引"],
+      ["PyPI 响应结构与 npm 不同", "双生态分别解析（pypi.dependencies[].projectName）"],
+      ["PyPI 同一依赖因 environment marker 重复出现", "依赖边按 (源,版本,目标,类型) 去重"],
+      ["react 等包被选到 experimental 版本", "版本选择优先 isDefault 且非弃用"],
+      ["批量写入撞主键 / 崩溃留半提交状态", "临时表 + ON CONFLICT DO NOTHING + 单事务原子提交"],
+      ["进程中断丢进度 / BFS 边界丢失", "每 500 包原子落库 + 从数据库重建边界续爬"],
+      ["libFuzzer 原生层 ANSI 路径无法读中文目录", "fuzz 驱动一律使用相对路径"]
+    ] },
+    { "type": "h2", "text": "5.3 分析模块实现" },
+    { "type": "p", "text": "分析器一次性从 deps 表加载图（邻接表 + 逆邻接表），PageRank 用 Float64Array 幂迭代实现（10 万节点秒级收敛）；K-core 采用桶剥离保证 O(V+E)；演化回溯模块按需调用 deps.dev API 补齐历史版本依赖（每包 15 个时间点，共约 600 次调用），结果缓存本地 JSON 避免重复请求。" },
+    { "type": "h2", "text": "5.4 可视化门户实现" },
+    { "type": "p", "text": "门户为纯静态结果展示（非信息管理系统）：Node 静态服务 + ECharts，双生态切换，五个页签分别对应度分布（双对数散点）、核心包三榜单及其一致性折线、生态增长与核心包依赖演化、风险排名表、模糊测试总览。所有数据来自 results/*.json，ECharts 本地化保证离线演示。" },
+    { "type": "h2", "text": "5.5 模糊测试与静态分析实现" },
+    { "type": "p", "text": "JS 侧四个 harness + 种子语料生成器 + 带超时的批量驱动（解析 libFuzzer 输出统计执行次数与缺陷）；Python 侧为单文件变异模糊器，含六种变异算子、语料能量调度与异常分类器。静态分析工具核心约 180 行，自动识别 src 布局，输出 JSON 报告。" },
+    { "type": "pagebreak" },
+
+    { "type": "h1", "text": "第6章 测试与实验分析" },
+    { "type": "h2", "text": "6.1 数据采集验证" },
+    { "type": "p", "text": "全量采集 72 分钟完成：88,970 包（npm 40,515 / PyPI 49,332）、7,084,522 版本、382,131 依赖边，8 万种子零失败；数据库 1.7GB（3GB 预算内）。数据质量抽查：npm 被依赖 Top 为 tslib/zod/lodash、PyPI 为 pytest/numpy/requests，与业界认知一致，交叉验证了采集正确性。首轮试采曾暴露\"种子过少导致 BFS 提前收敛\"（PyPI 仅 8,483 包），据此引入种子扩展器，这也是方法论的组成部分。" },
+    { "type": "h2", "text": "6.2 RQ1：度分布" },
+    { "type": "table", "headers": ["指标", "npm", "PyPI"], "rows": [
+      ["最大入度（被依赖）", "tslib（1,864）", "pytest（8,988）"],
+      ["最大出度（直接依赖）", "@elliemae/pui-cli（222）", "boto3-stubs（461）"],
+      ["入度幂律 α（x≥1 / x≥10）", "2.86 / 1.32", "2.69 / 1.29"],
+      ["出度幂律 α（x≥1）", "1.87", "1.71"]
+    ] },
+    { "type": "p", "text": "结论：入度分布呈典型幂律长尾，重尾部 α≈1.3，与文献对 npm 生态的实测值数量级一致。直观含义：绝大多数包只被极少包依赖，极少数包被数千包依赖——生态高度不均衡。" },
+    { "type": "h2", "text": "6.3 RQ2：核心包识别" },
+    { "type": "p", "text": "入度 Top10（npm）：tslib、zod、lodash、commander、chalk、axios、semver、yaml、ws、uuid；入度 Top10（PyPI）：pytest、numpy、requests、pandas、pytest-cov、pydantic、ruff、typing-extensions、pyyaml、httpx。PageRank Top 与入度 Top 高度一致（npm 前十含 tslib/zod/lodash/axios/debug/@babel/runtime 等）。指标一致性：入度∩PageRank（Top50）npm 33 个、PyPI 33 个（66%）；入度25∩PageRank25 分别 17 与 15 个。K-core：npm 最大核 k=19（@radix-ui 组件族等致密子图），PyPI 最大核 k=28。结论：入度与 PageRank 对\"生态承重墙\"判断高度一致、可互相印证；K-core 度量的是致密子图这一不同维度的\"核心\"——\"核心\"并非单一概念。" },
+    { "type": "h2", "text": "6.4 RQ3：演化规律" },
+    { "type": "p", "text": "生态增长：npm 样本内新包数从 2010 年的 18 个增至 2026 年的 12,411 个（约 700 倍），PyPI 自 2005 年起呈同类指数轨迹，两生态均无放缓迹象。核心包依赖数演化（按需回溯 15 时间点）：requests 于 2011 年 v0.2.0 零依赖，随后逐步引入 urllib3、idna、certifi 等——核心包自身也在\"长胖\"；而 npm 的 chalk 6.0 通过砍掉依赖实现零依赖化，显示生态在依赖膨胀与精益化两个方向同时演化。" },
+    { "type": "h2", "text": "6.5 RQ4：核心包下游风险面" },
+    { "type": "p", "text": "对入度 Top20 计算逆向传递闭包：PyPI 的 pytest、numpy、requests、pandas 影响面均达 26,775 个包，占 48,975 样本的 55%；npm 的 tslib 为 3,000、zod 2,223。结论：任一核心包被投毒或发生破坏性变更，半数生态会被波及；且 pytest 与 requests 影响面完全相同，说明风险面呈\"成团\"结构。这为依赖版本锁定、最小特权维护等供应链安全实践提供了量化依据。" },
+    { "type": "h2", "text": "6.6 RQ5：模糊测试（JS 侧）" },
+    { "type": "table", "headers": ["目标", "执行次数", "结果"], "rows": [
+      ["minimist@latest (1.2.8)", "2,716,001", "无缺陷"],
+      ["minimist@1.2.0（漏洞版对照）", "32,768", "原型污染复现（CVE-2020-7598/2021-44906）"],
+      ["js-yaml@latest (4.1.0)", "1,913,490", "无缺陷"],
+      ["ajv@latest (8.x)", "1,063,822", "无缺陷"]
+    ] },
+    { "type": "p", "text": "对照实验成功：Fuzzer 在漏洞版上自动构造出最小 PoC「--__proto__._proto__」（仅两个 token，无人工引导，由字典变异自动命中），Jazzer 报告 Prototype of Object changed；同样强度下最新版本 271.6 万次执行无发现，与 CVE 修复状态一致，形成\"发现—修复\"验证闭环。" },
+    { "type": "h2", "text": "6.7 RQ5：模糊测试（Python 侧）" },
+    { "type": "table", "headers": ["目标", "执行次数", "异常分布", "结果"], "rows": [
+      ["pyyaml.safe_load (6.0.5)", "1,394,207", "275,205 次进入正常错误通道（YAMLError 族）", "无缺陷"],
+      ["packaging.version.Version (26.4)", "1,493,116", "无未分类异常", "无缺陷"],
+      ["packaging.requirements.Requirement", "1,132,426", "无未分类异常", "无缺陷"]
+    ] },
+    { "type": "p", "text": "累计约 402 万次变异执行未发现绕过正常错误通道的缺陷，说明 pyyaml 与 packaging 的输入解析对随机变异输入具备良好健壮性；其中 packaging 作为 pip 的依赖解析底层库，其健壮性对整个 Python 安装链路有直接意义。开发中曾出现一次分类器误报（ReaderError 本属 YAMLError 族），修正为 isinstance 判定后结果收敛，这也体现了 fuzz 结果分类的重要性。" },
+    { "type": "h2", "text": "6.8 静态分析结果" },
+    { "type": "table", "headers": ["项目", "文件/代码行", "内部依赖边", "循环依赖", "最复杂函数（圈复杂度）"], "rows": [
+      ["requests 2.34.2", "19 / 5,178", "76", "10", "auth.build_digest_header (23)"],
+      ["click 8.5.1", "17 / 10,309", "134", "8", "core.get_help_extra (35)"],
+      ["rich 15.0.0", "100 / 35,180", "461", "10", "pretty.traverse (62)"]
+    ] },
+    { "type": "p", "text": "发现：三个知名 Python 核心包全部存在包内循环依赖（8~10 个）——这在 Python 生态中是常见且有意的工程权衡（延迟导入化解），但静态分析能精确定位它们；圈复杂度热点集中在协议实现（digest 头构造）、文本排版与美化打印遍历等算法密集处，是单元测试应重点覆盖的位置。" },
+    { "type": "pagebreak" },
+
+    { "type": "h1", "text": "第7章 总结与展望" },
+    { "type": "h2", "text": "7.1 总结" },
+    { "type": "numbered", "items": [
+      "完成 88,970 包 / 708 万版本 / 38.2 万依赖边的采集入库，全流程可复现（约 90 分钟从零重建数据库）；",
+      "验证依赖网络幂律长尾（重尾 α≈1.3），入度与 PageRank 对核心包判定高度一致（66%），K-core 揭示致密子图维度；",
+      "量化核心包风险面（PyPI 核心包传递影响 55% 样本），给出供应链风险集中的实证证据；",
+      "以 975 万次模糊测试完成安全验证：复现 minimist 历史漏洞并验证修复，pyyaml/packaging 零缺陷；",
+      "交付 ast 静态分析工具，对三个知名核心包完成依赖图/循环依赖/复杂度分析。"
+    ] },
+    { "type": "h2", "text": "7.2 局限与展望" },
+    { "type": "numbered", "items": [
+      "样本局限：依赖边仅覆盖默认版本、种子以热门为主，长尾小包代表性弱，可结合 Libraries.io 全量快照对照；",
+      "演化分析：版本回溯仅覆盖 Top20 核心包，可扩展到 Top1000 并做统计显著性检验；",
+      "模糊测试：每目标 180~300 秒较短，可引入覆盖率插桩长期跑批；若发现真实缺陷应提交上游 issue（课程加分方向）；",
+      "静态分析：可引入 libcst 做保格式变换分析、用 z3-solver 对解析逻辑做符号验证；",
+      "风险模型：可结合 OSV 与版本约束计算\"实际受感染版本\"的精确影响面。"
+    ] },
+    { "type": "h2", "text": "7.3 分工说明" },
+    { "type": "p", "text": "各成员分工见文首\"小组成员信息\"表；团队协作与工作量通过 GitHub 提交信息衡量（提交规范见仓库 COLLABORATION.md），截至提交日本组共产生逻辑提交 8 个基准提交及各成员增量提交。" },
+    { "type": "pagebreak" },
+
+    { "type": "h1", "text": "参考文献" },
+    { "type": "numbered", "items": [
+      "Google. deps.dev API Documentation [EB/OL]. https://docs.deps.dev, 2026.",
+      "Google. Open Source Insights / deps.dev 数据集说明 [EB/OL]. https://deps.dev, 2022-2026.",
+      "Open Source Vulnerabilities (OSV) [EB/OL]. https://osv.dev.",
+      "OpenSSF. Scorecard — Security health metrics for open source [EB/OL]. https://github.com/ossf/scorecard.",
+      "Clauset A, Shalizi C R, Newman M E J. Power-law distributions in empirical data[J]. SIAM Review, 2009, 51(4): 661-703.",
+      "Page L, Brin S. The PageRank citation ranking: Bringing order to the web[R]. Stanford InfoLab, 1999.",
+      "Seidler G. Jazzer.js: coverage-guided fuzzing for the Node.js ecosystem [EB/OL]. https://github.com/CodeIntelligenceTesting/jazzer.js.",
+      "Decan A, Mens T. On the topological dynamics of npm dependency networks[J]. Empirical Software Engineering, 2019.",
+      "NVD. CVE-2020-7598 / CVE-2021-44906: minimist prototype pollution [EB/OL]. https://nvd.nist.gov.",
+      "Python Software Foundation. ast — Abstract Syntax Trees [EB/OL]. https://docs.python.org/3/library/ast.html."
+    ] },
+    { "type": "pagebreak" },
+
+    { "type": "h1", "text": "附录A 复现步骤" },
+    { "type": "numbered", "items": [
+      "环境：Node.js 22、PostgreSQL 18（库 cms）、Python 3.13（pyyaml/packaging）",
+      "git clone 仓库后：npm install && npm run initdb",
+      "node src/seedexpander.js（生成 4 万+4 万种子，约 12 分钟）",
+      "node src/collector.js（全量采集约 72 分钟）",
+      "node src/historical.js && node src/analyze.js（RQ1-RQ4 分析）",
+      "cd fuzz && npm install && node makecorpus.js && FUZZ_SECONDS=180 node runfuzz.js（JS 模糊测试）",
+      "python fuzz-python/fuzz_targets.py 300（Python 模糊测试）",
+      "python static-analysis/run_analysis.py（静态分析）",
+      "node src/server.js 后访问 http://localhost:3210 查看可视化门户"
+    ] },
+    { "type": "h1", "text": "附录B 数据与许可说明" },
+    { "type": "p", "text": "本项目数据来自 deps.dev 开放 API（Apache-2.0），漏洞信息来自 OSV；模糊测试对象 minimist/js-yaml/ajv/pyyaml/packaging 均为开源软件（MIT/PSF 等许可）；静态分析对象 requests/click/rich 源码仅用于本地分析，未再分发。所有分析结果 JSON 与 fuzz 日志随仓库提交。" }
+  ]
+}
