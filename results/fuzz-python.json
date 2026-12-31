@@ -1,0 +1,31 @@
+{
+ "time": "2026-12-30 20:13:03",
+ "seconds_per_target": 180,
+ "total_execs": 4019749,
+ "total_findings": 0,
+ "targets": [
+  {
+   "target": "pyyaml.safe_load",
+   "execs": 1394207,
+   "findings": [],
+   "counts": {
+    "EXPECTED": 275205
+   },
+   "execs_per_sec": 7745.6
+  },
+  {
+   "target": "packaging.version.Version",
+   "execs": 1493116,
+   "findings": [],
+   "counts": {},
+   "execs_per_sec": 16590.2
+  },
+  {
+   "target": "packaging.requirements.Requirement",
+   "execs": 1132426,
+   "findings": [],
+   "counts": {},
+   "execs_per_sec": 12582.5
+  }
+ ]
+}
