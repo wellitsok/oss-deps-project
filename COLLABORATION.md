@@ -1,22 +1,16 @@
-# 团队协作与 GitHub 提交说明
+# GitHub 提交说明（单人完成版）
 
-> 课程要求：源程序提交到 GitHub，由**组长创建仓库并邀请组员加入**，共同提交；团队协作与工作量通过提交信息衡量。
+> 课程要求：源程序提交到 GitHub，协作与工作量通过提交信息衡量。本作业由**廖锦阳一人独立完成**，提交记录即工作量凭证。
 
-## 组长操作（一次性）
+## 仓库信息
 
-```bash
-# 1. 在 GitHub 网页上新建空仓库 (如: oss-deps-analysis)，不要勾选自动生成 README
-# 2. 本地关联并推送
-git remote add origin https://github.com/<组长用户名>/oss-deps-analysis.git
-git push -u origin main
-# 3. GitHub 仓库 Settings → Collaborators → 邀请全部组员
-```
+- 远程仓库：https://github.com/wellitsok/oss-deps-project
+- 作者：廖锦阳（GitHub: wellitsok）
+- 提交邮箱使用隐私格式：`185802875+wellitsok@users.noreply.github.com`
 
-## 组员操作
+## 日常提交流程
 
 ```bash
-git clone https://github.com/<组长用户名>/oss-deps-analysis.git
-# 完成各自任务后:
 git add <改动文件>
 git commit -m "feat(模块): 简要说明做了什么"   # 提交信息必须清晰, 这是工作量凭证
 git push origin main
@@ -30,9 +24,9 @@ git push origin main
   - `fix(analyzer): 修复 PageRank 悬挂节点质量分配`
   - `docs(report): 补充 RQ4 风险分析章节`
   - `test(fuzz): 新增 ajv harness 的 JSON Schema 语料`
-- **每位组员的每个工作单元都应单独提交**，避免一次性大提交（老师按提交记录评分）。
+- **每个工作单元都应单独提交**，避免一次性大提交（老师按提交记录评分）。
 
-## 每人可认领的模块建议
+## 后续可扩展的模块
 
 | 模块 | 目录 | 可做的事 |
 |---|---|---|
